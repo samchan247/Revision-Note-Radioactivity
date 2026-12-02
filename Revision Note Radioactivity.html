@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKDSE Physics: Radioactivity and Nuclear Energy (2012–2026) | 放射現象和核能</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}], throwOnError: false});"></script>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: #134e4a;
+      --accent: #f59e0b;
+      --accent-soft: #451a03;
+      --danger: #f87171;
+      --danger-soft: #450a0a;
+      --success: #4ade80;
+      --success-soft: #052e16;
+      --purple: #a78bfa;
+      --purple-soft: #2e1065;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang HK", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Language & Highlight Helpers */
+    body.lang-zh .en { display: none !important; }
+    body.lang-en .zh { display: none !important; }
+    .local-en .zh { display: none !important; }
+    .local-en .en { display: inline !important; }
+    .local-zh .en { display: none !important; }
+    .local-zh .zh { display: inline !important; }
+    .kw {
+      font-weight: 800;
+      color: #b91c1c;
+      background: #fef2f2;
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+      border-bottom: 2px solid #f87171;
+    }
+    [data-theme="dark"] .kw {
+      color: #fca5a5;
+      background: #450a0a;
+      border-bottom-color: #ef4444;
+    }
+    body.hide-kw .kw {
+      font-weight: inherit;
+      color: inherit;
+      background: transparent;
+      padding: 0;
+      border-bottom: none;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.7rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 2px solid var(--primary);
+      box-shadow: var(--shadow);
+      gap: 0.75rem; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.05rem; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #0369a1);
+      color: #fff; padding: 0.25rem 0.6rem; border-radius: 6px; font-size: 0.8rem; letter-spacing: 0.04em;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      padding: 0.4rem 0.8rem; border-radius: 8px; cursor: pointer; font-size: 0.84rem;
+      font-weight: 600; transition: all 0.15s; display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-sm { padding: 0.25rem 0.58rem; font-size: 0.78rem; }
+
+    /* Layout & Sidebar */
+    .layout { display: flex; max-width: 1480px; margin: 0 auto; }
+    .sidebar {
+      width: 295px; flex-shrink: 0; background: var(--surface);
+      border-right: 1px solid var(--border); padding: 1.2rem 0.95rem;
+      position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto;
+    }
+    .sidebar.collapsed { display: none; }
+    .toc-group {
+      font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--primary); font-weight: 800; margin: 1.1rem 0 0.4rem 0.4rem;
+    }
+    .toc-link {
+      display: block; padding: 0.42rem 0.65rem; border-radius: 8px; text-decoration: none;
+      color: var(--text); font-size: 0.86rem; margin-bottom: 0.2rem; transition: background 0.15s;
+    }
+    .toc-link:hover { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+
+    .main { flex: 1; padding: 1.6rem 2rem; max-width: 1140px; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary-soft), var(--surface));
+      border: 1px solid var(--border); border-left: 6px solid var(--primary);
+      border-radius: var(--radius); padding: 1.6rem; margin-bottom: 1.75rem; box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 1.65rem; margin-bottom: 0.4rem; }
+    .hero p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.65rem; margin-bottom: 2rem;
+      box-shadow: var(--shadow); scroll-margin-top: 72px;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      border-bottom: 2px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1.25rem;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .part-badge {
+      display: inline-block; background: var(--primary-soft); color: var(--primary);
+      font-size: 0.75rem; font-weight: 800; padding: 0.18rem 0.55rem; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;
+    }
+    .section-header h2 { font-size: 1.38rem; }
+    h3 { font-size: 1.12rem; margin: 1.35rem 0 0.55rem; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 0.6rem; }
+    h4 { font-size: 0.98rem; margin: 1rem 0 0.4rem; color: var(--text); }
+    p { margin-bottom: 0.8rem; font-size: 0.94rem; }
+    ul, ol { margin: 0.4rem 0 0.9rem 1.45rem; font-size: 0.93rem; }
+    li { margin-bottom: 0.35rem; }
+
+    .formula-box {
+      background: var(--surface-alt); border: 1px solid var(--border); border-left: 4px solid #0284c7;
+      padding: 0.85rem 1.1rem; border-radius: 8px; margin: 0.9rem 0; font-size: 0.95rem;
+    }
+    .trap-box {
+      background: var(--accent-soft); border: 1px solid var(--accent); border-left: 4px solid var(--accent);
+      padding: 0.85rem 1.1rem; border-radius: 8px; margin: 0.9rem 0; font-size: 0.92rem;
+    }
+    .exam-focus-box {
+      background: var(--purple-soft); border: 1px solid var(--purple); border-left: 4px solid var(--purple);
+      padding: 0.75rem 1rem; border-radius: 8px; margin-top: 0.75rem; font-size: 0.88rem;
+    }
+
+    table.dse-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+    table.dse-table th, table.dse-table td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    table.dse-table th { background: var(--surface-alt); font-weight: 700; color: var(--primary); }
+
+    /* Interactive Lab Box */
+    .lab-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem; margin: 1.25rem 0;
+    }
+    .lab-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; flex-wrap: wrap; gap: 0.5rem; }
+    .lab-title { font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 0.45rem; }
+    .lab-tag { background: var(--primary); color: #fff; font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 99px; }
+    .canvas-wrap { background: #0f172a; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    canvas { display: block; width: 100%; height: 280px; }
+    .lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.65rem; margin-top: 0.75rem; }
+    .ctrl-card { background: var(--surface); border: 1px solid var(--border); padding: 0.55rem 0.75rem; border-radius: 8px; font-size: 0.82rem; }
+    .ctrl-card label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 0.25rem; }
+    .ctrl-card input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .tele-bar {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem; background: var(--surface); border-radius: 8px;
+      border: 1px solid var(--border); font-size: 0.82rem; font-family: ui-monospace, monospace;
+    }
+    .chip { background: var(--surface-alt); padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); }
+
+    /* Question Cards */
+    .q-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem;
+      margin-bottom: 1.1rem; background: var(--surface-alt);
+    }
+    .q-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .q-badges { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; }
+    .badge { font-size: 0.74rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 6px; }
+    .b-year { background: #0369a1; color: #fff; }
+    .b-topic { background: var(--primary-soft); color: var(--primary); }
+    .b-lv1 { background: var(--success-soft); color: var(--success); }
+    .b-lv2 { background: var(--accent-soft); color: var(--accent); }
+    .b-lv3 { background: var(--danger-soft); color: var(--danger); }
+
+    .drawer {
+      display: none; margin-top: 0.75rem; padding: 0.85rem 1rem;
+      background: var(--surface); border-radius: 8px; border: 1px solid var(--border);
+      border-left: 4px solid var(--primary); font-size: 0.91rem;
+    }
+    .drawer.open { display: block; }
+    .mark-tag {
+      display: inline-block; background: #1e293b; color: #38bdf8;
+      font-family: ui-monospace, monospace; font-size: 0.75rem; font-weight: 700;
+      padding: 0.08rem 0.4rem; border-radius: 4px; margin-left: 0.35rem;
+    }
+
+    /* MC Options */
+    .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem; margin-top: 0.65rem; }
+    .mc-btn {
+      text-align: left; padding: 0.55rem 0.75rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      cursor: pointer; font-size: 0.88rem; transition: 0.15s;
+    }
+    .mc-btn:hover { border-color: var(--primary); }
+    .mc-btn.correct { background: var(--success-soft); border-color: var(--success); font-weight: 700; }
+    .mc-btn.wrong { background: var(--danger-soft); border-color: var(--danger); }
+
+    .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .svg-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.6rem; margin: 0.65rem 0; text-align: center;
+    }
+    [data-theme="dark"] .svg-box { background: #f8fafc; }
+
+    @media (max-width: 880px) {
+      .sidebar { position: fixed; left: 0; top: 56px; z-index: 90; box-shadow: var(--shadow); }
+      .main { padding: 1.1rem; }
+    }
+  </style>
+</head>
+<body class="lang-zh" data-theme="light">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn btn-sm" onclick="document.getElementById('sidebar').classList.toggle('collapsed')">☰</button>
+      <span class="brand-badge">HKDSE PHYSICS</span>
+      <span>
+        <span class="zh">課題五：放射現象和核能 (2012–2026 完整溫習與試題庫)</span>
+        <span class="en">Topic 5: Radioactivity and Nuclear Energy (2012–2026 Master Hub)</span>
+      </span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-primary" id="globalLangBtn" onclick="toggleGlobalLang()">🌐 切換英文 (Switch to English)</button>
+      <button class="btn btn-accent" id="kwToggleBtn" onclick="toggleKeywords()">🖍️ <span class="zh">考點關鍵詞高亮：開</span><span class="en">Keywords Highlight: ON</span></button>
+      <button class="btn" onclick="toggleTheme()">🌓 <span class="zh">深淺模式</span><span class="en">Theme</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="toc-group"><span class="zh">第一部分：全面溫習筆記與實驗室</span><span class="en">Part 1: Notes &amp; Interactive Labs</span></div>
+      <a class="toc-link" href="#notes-1"><span class="zh">1.1 α, β, γ 輻射性質與磁場偏轉 (Lab 1)</span><span class="en">1.1 α, β, γ Radiation &amp; Deflection (Lab 1)</span></a>
+      <a class="toc-link" href="#notes-2"><span class="zh">1.2 放射衰變定律與半衰期 (Lab 2)</span><span class="en">1.2 Decay Law &amp; Half-Life (Lab 2)</span></a>
+      <a class="toc-link" href="#notes-3"><span class="zh">1.3 同位素應用與碳-14 斷代 (Lab 3)</span><span class="en">1.3 Isotope Uses &amp; C-14 Dating (Lab 3)</span></a>
+      <a class="toc-link" href="#notes-4"><span class="zh">1.4 質量虧損、核裂變與聚變 (Lab 4)</span><span class="en">1.4 Mass Defect, Fission &amp; Fusion (Lab 4)</span></a>
+
+      <div class="toc-group"><span class="zh">第二至四部分：分級例題與練習</span><span class="en">Parts 2–4: Examples &amp; Graded Practice</span></div>
+      <a class="toc-link" href="#part-2"><span class="zh">第二部分：10 道核心概念詳解例題</span><span class="en">Part 2: 10 Worked Examples</span></a>
+      <a class="toc-link" href="#part-3"><span class="zh">第三及四部分：10 道分級練習與詳細評分</span><span class="en">Parts 3–4: 10 Graded Exercises &amp; Schemes</span></a>
+
+      <div class="toc-group"><span class="zh">第五至六部分：2012–2026 歷屆試題</span><span class="en">Parts 5–6: 2012–2026 HKDSE Past Papers</span></div>
+      <a class="toc-link" href="#part-5"><span class="zh">第五部分：2012–2026 問答題 (25 題完整收錄)</span><span class="en">Part 5: 2012–2026 Structured Papers (25 Qs)</span></a>
+      <a class="toc-link" href="#part-6"><span class="zh">第六部分：2012–2026 選擇題 (30 題互動測驗)</span><span class="en">Part 6: 2012–2026 MC Papers (30 Qs Quiz)</span></a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- HERO -->
+      <section class="hero">
+        <h1>
+          <span class="zh">HKDSE 物理必修部分：課題五「放射現象和核能」</span>
+          <span class="en">HKDSE Physics Compulsory Part: Topic 5 — Radioactivity and Nuclear Energy</span>
+        </h1>
+        <p>
+          <span class="zh">本教材專為香港中學文憑試（HKDSE）物理科設計，涵蓋全部考評局課程大綱重點、4 個互動 HTML5 物理模擬實驗室、10 道典型例題、10 道分級練習，以及 <strong>2012 至 2026 年全部 HKDSE 歷屆試題（25 道結構式問答題 ＋ 30 道多項選擇題）</strong>。每題均支援獨立中英切換、紅色閱卷關鍵詞標示及逐步 M/A 得分詳解。</span>
+          <span class="en">Engineered specifically for the HKDSE Physics curriculum, featuring comprehensive bilingual notes, 4 interactive HTML5 simulations, 10 worked examples, 10 scaffolded exercises, and <strong>all HKDSE Physics past paper questions from 2012 to 2026 (25 Structured Qs + 30 MCQs)</strong> with per-question bilingual toggling, marking-scheme keyword highlighting, and M/A mark breakdowns.</span>
+        </p>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 1: COMPREHENSIVE STUDY NOTES & INTERACTIVE LABS                  -->
+      <!-- ===================================================================== -->
+      <section class="section-card" id="notes-1">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第一部分 • 全面溫習筆記</span><span class="en">Part 1 • Comprehensive Revision Notes</span></div>
+            <h2><span class="zh">1.1 電離輻射的本質、穿透力與磁場偏轉</span><span class="en">1.1 Nature, Penetrating Power &amp; Field Deflection of Ionizing Radiations</span></h2>
+          </div>
+        </div>
+
+        <p>
+          <span class="zh">不穩定的原子核會<span class="kw">自發地 (spontaneously)</span> 放出電離輻射以達致較穩定的能態。三種主要輻射的物理性質對比如下（HKDSE 必考比較題）：</span>
+          <span class="en">Unstable nuclei <span class="kw">spontaneously</span> emit ionizing radiation to achieve greater nuclear stability. Their key physical properties (a high-frequency HKDSE comparison topic) are summarized below:</span>
+        </p>
+
+        <table class="dse-table">
+          <thead>
+            <tr>
+              <th><span class="zh">特性</span><span class="en">Property</span></th>
+              <th><span class="zh">阿爾法粒子 ($\alpha$)</span><span class="en">Alpha ($\alpha$)</span></th>
+              <th><span class="zh">貝他粒子 ($\beta^-$)</span><span class="en">Beta ($\beta^-$)</span></th>
+              <th><span class="zh">伽瑪射線 ($\gamma$)</span><span class="en">Gamma ($\gamma$)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="zh">本質與符號</span><span class="en">Nature &amp; Symbol</span></strong></td>
+              <td><span class="zh">氦-4 原子核 ($^4_2\text{He}$)，含 2 質子 2 中子</span><span class="en">Helium-4 nucleus ($^4_2\text{He}$), 2p + 2n</span></td>
+              <td><span class="zh">中子轉化為質子時放出的高速電子 ($^0_{-1}\text{e}$)</span><span class="en">High-speed electron ($^0_{-1}\text{e}$) from $n \to p + e^-$</span></td>
+              <td><span class="zh">高頻率、短波長電磁波光子 ($^0_0\gamma$)</span><span class="en">High-frequency EM photon ($^0_0\gamma$)</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">電荷與質量</span><span class="en">Charge &amp; Mass</span></strong></td>
+              <td>$+2e$ ；$\approx 4\text{ u}$（極重）</td>
+              <td>$-1e$ ；$\approx \frac{1}{1840}\text{ u}$（極輕）</td>
+              <td><span class="zh">不帶電 ($0$) ；靜止質量為 $0$</span><span class="en">Neutral ($0$) ; zero rest mass</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">電離能力</span><span class="en">Ionizing Power</span></strong></td>
+              <td><span class="kw">最強 (Strongest)</span><span class="zh">（電荷大、速率較慢，沿途產生密集離子對）</span><span class="en">(large charge, slower speed $\to$ dense ion pairs)</span></td>
+              <td><span class="zh">中等 (Moderate)</span><span class="en">Moderate</span></td>
+              <td><span class="kw">最弱 (Weakest)</span><span class="zh">（不帶電，僅間接使原子電離）</span><span class="en">(uncharged, indirect ionization)</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">空氣中射程</span><span class="en">Range in Air</span></strong></td>
+              <td><span class="zh">僅數厘米（約 $3\text{–}5\text{ cm}$）</span><span class="en">Only a few cm ($\approx 3\text{–}5\text{ cm}$)</span></td>
+              <td><span class="zh">數米（約 $1\text{–}3\text{ m}$）</span><span class="en">A few metres ($\approx 1\text{–}3\text{ m}$)</span></td>
+              <td><span class="zh">極遠（強度隨距離平方反比減弱）</span><span class="en">Very long (obeys inverse-square law)</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">阻擋物料</span><span class="en">Stopped By</span></strong></td>
+              <td><span class="kw">一張紙 (a sheet of paper)</span><span class="zh"> 或人體皮膚</span><span class="en"> or human skin</span></td>
+              <td><span class="kw">約 3–5 mm 鋁片 (aluminium sheet)</span></td>
+              <td><span class="zh">無法完全阻擋；</span><span class="kw">厚鉛塊 (thick lead) 或厚混凝土</span><span class="zh">可大幅削弱</span><span class="en">Never completely stopped; greatly reduced by <span class="kw">thick lead / concrete</span></span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">磁場／電場偏轉</span><span class="en">B / E Field Deflection</span></strong></td>
+              <td><span class="zh">偏轉幅度</span><span class="kw">較小</span><span class="zh">（質量大、慣性大；以弗萊明左手定則判斷方向）</span><span class="en"><span class="kw">Small deflection</span> (large mass/inertia; Fleming's LHR)</span></td>
+              <td><span class="zh">向</span><span class="kw">相反方向</span><span class="zh">偏轉且幅度</span><span class="kw">大得多</span><span class="zh">（荷質比大、質量極小）</span><span class="en"><span class="kw">Opposite direction &amp; much larger deflection</span> (tiny mass)</span></td>
+              <td><span class="kw">完全不偏轉 (Undeflected)</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="trap-box">
+          <strong>⚠️ <span class="zh">HKDSE 常見失分陷阱（磁場偏轉方向與半徑）：</span><span class="en">HKDSE Exam Trap (Magnetic Deflection Direction &amp; Radius):</span></strong>
+          <ul>
+            <li><span class="zh">判斷 $\beta^-$ 粒子在磁場中的受力方向時，<strong>電流方向與負電荷運動方向相反</strong>！若 $\beta^-$ 向右射入指向紙內的磁場 ($\otimes$)，等效電流向左，根據弗萊明左手定則，磁力<strong>向下</strong>（與帶正電的 $\alpha$ 粒子相反）。</span><span class="en">For $\beta^-$ particles in a B-field, <strong>conventional current is opposite to electron velocity</strong>! If $\beta^-$ moves right into a page-inward B-field ($\otimes$), current points left, so Fleming's LHR gives a <strong>downward</strong> force (opposite to $\alpha$).</span></li>
+            <li><span class="zh">由向心力公式 $qvB = \frac{mv^2}{r} \implies r = \frac{mv}{qB}$。雖然 $\alpha$ 帶電量為 $2e$，但其質量約為 $\beta^-$ 的 $7300$ 倍，故 $\alpha$ 粒子的偏轉半徑 $r_\alpha \gg r_\beta$，在示意圖上 $\beta^-$ 的彎曲程度必須明顯比 $\alpha$ 劇烈。</span><span class="en">From $r = \frac{mv}{qB}$, although $\alpha$ has twice the charge ($2e$), its mass is $\approx 7300\times$ larger than $\beta^-$. Thus $r_\alpha \gg r_\beta$, meaning $\beta^-$ curves much more sharply than $\alpha$.</span></li>
+          </ul>
+        </div>
+
+        <!-- LAB 1 -->
+        <div class="lab-box">
+          <div class="lab-top">
+            <div class="lab-title"><span class="lab-tag">LAB 1</span><span class="zh">互動模擬：輻射穿透力屏蔽與磁場偏轉實驗室</span><span class="en">Interactive Lab: Radiation Penetration Shielding &amp; Magnetic Deflection</span></div>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-sm btn-primary" id="btnRadMode" onclick="toggleRadMode()"><span class="zh">切換模式：磁場偏轉</span><span class="en">Switch: B-Field Deflection</span></button>
+              <button class="btn btn-sm" onclick="resetRadSim()"><span class="zh">重設</span><span class="en">Reset</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="radCanvas"></canvas></div>
+          <div class="lab-controls" id="radControls"></div>
+          <div class="tele-bar" id="radTelemetry"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.2 -->
+      <section class="section-card" id="notes-2">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第一部分 • 全面溫習筆記</span><span class="en">Part 1 • Comprehensive Revision Notes</span></div>
+            <h2><span class="zh">1.2 放射衰變定律、半衰期與本底輻射修正</span><span class="en">1.2 Radioactive Decay Law, Half-Life &amp; Background Correction</span></h2>
+          </div>
+        </div>
+
+        <p>
+          <span class="zh">放射衰變具備兩大核心性質：<strong>自發性 (spontaneous)</strong>（不受溫度、壓強、外加電場磁場或化學化合狀態影響）及<strong>隨機性 (random)</strong>（無法預測哪一個原子核將於何時衰變，故蓋革-米勒計數器 GM counter 錄得的計數率會在平均值上下隨機漲落）。</span>
+          <span class="en">Radioactive decay is <strong>spontaneous</strong> (unaffected by temperature, pressure, external fields, or chemical state) and <strong>random</strong> (impossible to predict when a specific nucleus will decay, causing statistical fluctuations in GM counter readings).</span>
+        </p>
+
+        <div class="formula-box">
+          <strong><span class="zh">核心公式（HKDSE 公式表必考）：</span><span class="en">Core Equations (HKDSE Formula Sheet):</span></strong><br/>
+          • <span class="zh">放射活度 (Activity)：</span><span class="en">Activity: </span> $A = \lambda N = -\frac{dN}{dt}$ &nbsp; (<span class="zh">單位：貝可勒爾</span><span class="en">Unit:</span> $1\text{ Bq} = 1\text{ decay s}^{-1}$)<br/>
+          • <span class="zh">指數衰變定律：</span><span class="en">Exponential Decay: </span> $N = N_0 e^{-\lambda t} = N_0 \left(\frac{1}{2}\right)^{\frac{t}{t_{1/2}}}$ &nbsp; ; &nbsp; $A = A_0 e^{-\lambda t} = A_0 \left(\frac{1}{2}\right)^{\frac{t}{t_{1/2}}}$<br/>
+          • <span class="zh">衰變常數與半衰期：</span><span class="en">Decay Constant &amp; Half-Life: </span> $\lambda = \frac{\ln 2}{t_{1/2}} \approx \frac{0.693}{t_{1/2}}$<br/>
+          • <span class="zh">核衰變方程守恆律：</span><span class="en">Nuclear Equations: </span> $^A_Z\text{X} \xrightarrow{\alpha} {}^{A-4}_{Z-2}\text{Y} + {}^4_2\text{He}$ &nbsp; ; &nbsp; $^A_Z\text{X} \xrightarrow{\beta^-} {}^A_{Z+1}\text{Y} + {}^0_{-1}\text{e}$ &nbsp; (<span class="kw">質量數 $A$ 守恆、原子序數 $Z$ 守恆</span><span class="en"><span class="kw">Conservation of mass number $A$ &amp; atomic number $Z$</span></span>)
+        </div>
+
+        <div class="trap-box">
+          <strong>⚠️ <span class="zh">HKDSE 實驗數據處理鐵律（本底輻射 Background Radiation）：</span><span class="en">HKDSE Experimental Rule (Background Radiation Correction):</span></strong><br/>
+          <span class="zh">計算半衰期或比較放射源衰變倍數前，必須先從所有量度計數率中<span class="kw">減去本底計數率 (subtract the background count rate)</span>，得出<span class="kw">修正計數率 (corrected count rate)</span>，才可套用 $C_{\text{corr}} = C_0 \left(\frac{1}{2}\right)^{t/t_{1/2}}$！此外，移走放射源後 GM 計數器仍錄得讀數，證明環境中存在來自宇宙射線、岩石（氡氣）及建築材料的本底輻射。</span>
+          <span class="en">Before calculating half-life or decay ratios, always <span class="kw">subtract the background count rate</span> from EVERY measured reading to obtain the <span class="kw">corrected count rate</span> before applying $C_{\text{corr}} = C_0 \left(\frac{1}{2}\right)^{t/t_{1/2}}$!</span>
+        </div>
+
+        <!-- LAB 2 -->
+        <div class="lab-box">
+          <div class="lab-top">
+            <div class="lab-title"><span class="lab-tag">LAB 2</span><span class="zh">互動模擬：400 原子核蒙地卡羅隨機半衰期與本底計數器</span><span class="en">Interactive Lab: 400-Nucleus Monte Carlo Half-Life &amp; Background Counter</span></div>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-sm btn-primary" id="btnDecayPause" onclick="toggleDecayPause()">⏸ Pause / Resume</button>
+              <button class="btn btn-sm" onclick="resetDecaySim()"><span class="zh">重設樣本</span><span class="en">Reset Sample</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="decayCanvas"></canvas></div>
+          <div class="lab-controls">
+            <div class="ctrl-card">
+              <label><span><span class="zh">半衰期 $t_{1/2}$</span><span class="en">Half-Life $t_{1/2}$</span></span><span id="hlVal">4.0 s</span></label>
+              <input type="range" id="hlSlider" min="1.5" max="10.0" step="0.5" value="4.0" oninput="updateDecayParams()" />
+            </div>
+            <div class="ctrl-card">
+              <label><span><span class="zh">本底計數率</span><span class="en">Background Rate</span></span><span id="bgVal">15 Bq</span></label>
+              <input type="range" id="bgSlider" min="0" max="50" step="5" value="15" oninput="updateDecayParams()" />
+            </div>
+          </div>
+          <div class="tele-bar" id="decayTelemetry"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.3 -->
+      <section class="section-card" id="notes-3">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第一部分 • 全面溫習筆記</span><span class="en">Part 1 • Comprehensive Revision Notes</span></div>
+            <h2><span class="zh">1.3 放射性同位素的應用、碳-14 斷代與輻射防護</span><span class="en">1.3 Applications of Radioisotopes, Carbon-14 Dating &amp; Radiation Safety</span></h2>
+          </div>
+        </div>
+
+        <table class="dse-table">
+          <thead>
+            <tr>
+              <th><span class="zh">應用範疇</span><span class="en">Application</span></th>
+              <th><span class="zh">選用輻射類型</span><span class="en">Radiation Type</span></th>
+              <th><span class="zh">理想半衰期</span><span class="en">Ideal Half-Life</span></th>
+              <th><span class="zh">HKDSE 得分解釋關鍵詞</span><span class="en">HKDSE Marking Scheme Reasoning</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="zh">醫學體內示蹤劑</span><span class="en">Medical Tracer</span></strong><br/>(e.g. $^{99m}\text{Tc}$)</td>
+              <td><span class="kw">純 $\gamma$ 射線</span><span class="en"><span class="kw">Pure $\gamma$ rays</span></span></td>
+              <td><span class="kw">數小時（短半衰期）</span><span class="en"><span class="kw">A few hours (short)</span></span></td>
+              <td><span class="zh">$\gamma$ 射線<span class="kw">穿透力強能穿出人體</span>被探測器接收，且<span class="kw">電離能力弱</span>減少對細胞傷害；<span class="kw">短半衰期</span>確保檢查後活度迅速降至安全水平。</span><span class="en">$\gamma$ rays <span class="kw">penetrate out of the body</span> to detectors with <span class="kw">low ionizing damage</span>; <span class="kw">short half-life</span> ensures activity drops rapidly after diagnosis.</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">電離式煙霧警報器</span><span class="en">Smoke Detector</span></strong><br/>(e.g. $^{241}\text{Am}$)</td>
+              <td><span class="kw">$\alpha$ 粒子</span><span class="en"><span class="kw">$\alpha$ particles</span></span></td>
+              <td><span class="kw">數百年（長半衰期）</span><span class="en"><span class="kw">Hundreds of years (long)</span></span></td>
+              <td><span class="zh">$\alpha$ 粒子<span class="kw">電離能力極強</span>可使空氣導電，且<span class="kw">射程僅數厘米無法穿出塑膠外殼</span>（對家居安全）；<span class="kw">長半衰期</span>令活度長期穩定無需頻繁更換。</span><span class="en">$\alpha$ has <span class="kw">high ionizing power</span> to ionize air and <span class="kw">short range stopped by plastic casing</span>; <span class="kw">long half-life</span> avoids frequent replacement.</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">紙張／鋁箔測厚儀</span><span class="en">Thickness Gauge</span></strong><br/>(e.g. $^{90}\text{Sr}$)</td>
+              <td><span class="kw">$\beta^-$ 粒子</span><span class="en"><span class="kw">$\beta^-$ particles</span></span></td>
+              <td><span class="kw">數十年（長半衰期）</span><span class="en"><span class="kw">Decades (long)</span></span></td>
+              <td><span class="zh">$\alpha$ 會被完全阻擋、$\gamma$ 幾乎全部穿透；唯有 $\beta^-$ 會<span class="kw">部分被吸收</span>，透射計數率對厚度變化最敏感；<span class="kw">長半衰期</span>無需頻繁重新校準。</span><span class="en">$\alpha$ is completely stopped and $\gamma$ passes almost unaffected; $\beta^-$ is <span class="kw">partially absorbed</span>, making count rate sensitive to thickness; <span class="kw">long half-life</span> avoids recalibration.</span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="zh">放射治療（電療）</span><span class="en">Radiotherapy</span></strong><br/>(e.g. $^{60}\text{Co}$)</td>
+              <td><span class="kw">高能量 $\gamma$ 射線</span><span class="en"><span class="kw">High-energy $\gamma$</span></span></td>
+              <td><span class="zh">數年（約 5.3 年）</span><span class="en">Several years (~5.3 yr)</span></td>
+              <td><span class="zh">從體外多角度聚焦照射深層癌細胞；<span class="kw">穿透力強</span>可直達腫瘤而減少表皮損傷。</span><span class="en"><span class="kw">High penetrating power</span> reaches deep tumours from outside while rotating beams spare healthy skin.</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- LAB 3 -->
+        <div class="lab-box">
+          <div class="lab-top">
+            <div class="lab-title"><span class="lab-tag">LAB 3</span><span class="zh">互動模擬：工業測厚儀與碳-14 考古斷代實驗室</span><span class="en">Interactive Lab: Industrial Thickness Gauge &amp; Carbon-14 Dating</span></div>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-sm btn-primary" id="btnAppMode" onclick="toggleAppMode()"><span class="zh">切換模式：碳-14 斷代</span><span class="en">Switch: C-14 Dating</span></button>
+              <button class="btn btn-sm" onclick="resetAppSim()"><span class="zh">重設</span><span class="en">Reset</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="appCanvas"></canvas></div>
+          <div class="lab-controls" id="appControls"></div>
+          <div class="tele-bar" id="appTelemetry"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.4 -->
+      <section class="section-card" id="notes-4">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第一部分 • 全面溫習筆記</span><span class="en">Part 1 • Comprehensive Revision Notes</span></div>
+            <h2><span class="zh">1.4 質量虧損、質能等效 ($\Delta E = \Delta m c^2$)、核裂變與核聚變</span><span class="en">1.4 Mass Defect, Mass–Energy Equivalence ($\Delta E = \Delta m c^2$), Fission &amp; Fusion</span></h2>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <strong><span class="zh">質能等效與單位換算（務必熟記）：</span><span class="en">Mass–Energy Equivalence &amp; Unit Conversions:</span></strong><br/>
+          • $\Delta E = \Delta m c^2$ &nbsp; (<span class="zh">其中</span><span class="en">where</span> $c = 3.00 \times 10^8\text{ m s}^{-1}$)<br/>
+          • <span class="zh">統一原子質量單位：</span><span class="en">Unified atomic mass unit: </span> $1\text{ u} = 1.661 \times 10^{-27}\text{ kg} \equiv 931.5\text{ MeV}$<br/>
+          • <span class="zh">能量單位換算：</span><span class="en">Energy conversion: </span> $1\text{ eV} = 1.60 \times 10^{-19}\text{ J}$ &nbsp; ; &nbsp; $1\text{ MeV} = 10^6\text{ eV} = 1.60 \times 10^{-13}\text{ J}$<br/>
+          • <span class="zh">核反應釋放能量：</span><span class="en">Energy released: </span> $\Delta m = m_{\text{反應物總質量 (reactants)}} - m_{\text{生成物總質量 (products)}} > 0$
+        </div>
+
+        <ul>
+          <li><strong><span class="zh">核裂變 (Nuclear Fission)：</span><span class="en">Nuclear Fission:</span></strong> <span class="zh">重原子核（如 $^{235}_{92}\text{U}$）吸收一個<span class="kw">慢中子（熱中子 thermal neutron）</span>後分裂成兩個較輕的原子核，並放出 $2\text{–}3$ 個快中子及大量能量，引發<span class="kw">鏈式反應 (chain reaction)</span>。在核反應堆中，<span class="kw">減速劑 (moderator，如水或石墨)</span> 負責減慢快中子使之易被鈾-235 吸收；<span class="kw">控制棒 (control rods，含硼或鎘)</span> 負責吸收多餘中子以控制反應速率。</span><span class="en">A heavy nucleus ($^{235}_{92}\text{U}$) absorbs a <span class="kw">slow (thermal) neutron</span>, splitting into lighter nuclei plus $2\text{–}3$ fast neutrons to sustain a <span class="kw">chain reaction</span>. A <span class="kw">moderator</span> (water/graphite) slows fast neutrons, while <span class="kw">control rods</span> (boron/cadmium) absorb excess neutrons to control power.</span></li>
+          <li><strong><span class="zh">核聚變 (Nuclear Fusion)：</span><span class="en">Nuclear Fusion:</span></strong> <span class="zh">兩個輕原子核（如氘 $^2_1\text{H}$ 與氚 $^3_1\text{H}$）結合成較重原子核（$^4_2\text{He}$）。由於兩核均帶正電，必須在<span class="kw">極高溫度（$>10^8\text{ K}$）與極高壓強</span>下，使原子核具備足夠動能以<span class="kw">克服靜電排斥力 (overcome electrostatic repulsion)</span> 才能接近並發生聚變。</span><span class="en">Two light nuclei ($^2_1\text{H} + {}^3_1\text{H}$) combine into $^4_2\text{He}$. <span class="kw">Extremely high temperatures ($>10^8\text{ K}$) and pressures</span> are required so positively charged nuclei have enough kinetic energy to <span class="kw">overcome electrostatic repulsion</span>.</span></li>
+        </ul>
+
+        <!-- LAB 4 -->
+        <div class="lab-box">
+          <div class="lab-top">
+            <div class="lab-title"><span class="lab-tag">LAB 4</span><span class="zh">互動模擬：鈾-235 核裂變鏈式反應與控制棒調控</span><span class="en">Interactive Lab: U-235 Fission Chain Reaction &amp; Control Rod Reactor</span></div>
+            <div style="display:flex;gap:0.4rem;">
+              <button class="btn btn-sm btn-primary" onclick="injectThermalNeutron()">⚡ <span class="zh">發射熱中子</span><span class="en">Fire Thermal Neutron</span></button>
+              <button class="btn btn-sm" onclick="resetReactorSim()"><span class="zh">重設反應堆</span><span class="en">Reset Core</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="reactorCanvas"></canvas></div>
+          <div class="lab-controls">
+            <div class="ctrl-card">
+              <label><span><span class="zh">控制棒插入深度 (吸收中子)</span><span class="en">Control Rod Insertion</span></span><span id="rodVal">50%</span></label>
+              <input type="range" id="rodSlider" min="0" max="100" step="5" value="50" oninput="updateReactorTelemetry()" />
+            </div>
+            <div class="ctrl-card">
+              <label><span><span class="zh">減速劑效率 (減慢快中子)</span><span class="en">Moderator Effectiveness</span></span><span id="modVal">80%</span></label>
+              <input type="range" id="modSlider" min="10" max="100" step="10" value="80" oninput="updateReactorTelemetry()" />
+            </div>
+          </div>
+          <div class="tele-bar" id="reactorTelemetry"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 2: 10 WORKED EXAMPLES                                            -->
+      <!-- ===================================================================== -->
+      <section class="section-card" id="part-2">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第二部分 • 典型例題精講</span><span class="en">Part 2 • 10 Core Worked Examples</span></div>
+            <h2><span class="zh">第二部分：10 道涵蓋五大核心考點的詳解例題</span><span class="en">Part 2: 10 Worked Examples Covering All Core Concepts</span></h2>
+          </div>
+        </div>
+        <div id="examplesContainer"></div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PARTS 3 & 4: 10 GRADED EXERCISES                                      -->
+      <!-- ===================================================================== -->
+      <section class="section-card" id="part-3">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第三及四部分 • 分級練習題庫</span><span class="en">Parts 3 &amp; 4 • Scaffolded Graded Practice</span></div>
+            <h2><span class="zh">第三及四部分：10 道由淺入深練習題（附提示與 HKDSE 評分標準）</span><span class="en">Parts 3 &amp; 4: 10 Graded Exercises (Hints &amp; HKDSE Marking Schemes)</span></h2>
+          </div>
+          <div class="filter-row">
+            <button class="btn btn-sm btn-primary" onclick="filterGraded('all', this)"><span class="zh">全部 (10)</span><span class="en">All (10)</span></button>
+            <button class="btn btn-sm" onclick="filterGraded(1, this)"><span class="zh">基礎 Level 1</span><span class="en">Foundation Lv 1</span></button>
+            <button class="btn btn-sm" onclick="filterGraded(2, this)"><span class="zh">標準 Level 2</span><span class="en">Standard Lv 2</span></button>
+            <button class="btn btn-sm" onclick="filterGraded(3, this)"><span class="zh">挑戰 Level 3</span><span class="en">Challenge Lv 3</span></button>
+          </div>
+        </div>
+        <div id="gradedContainer"></div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 5: 2012-2026 HKDSE STRUCTURED PAST PAPERS                        -->
+      <!-- ===================================================================== -->
+      <section class="section-card" id="part-5">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第五部分 • 歷屆試題問答題</span><span class="en">Part 5 • HKDSE Paper 1B Structured Questions</span></div>
+            <h2><span class="zh">第五部分：2012–2026 HKDSE 物理卷一乙部「放射現象和核能」完整問答題庫（共 25 題）</span><span class="en">Part 5: Complete 2012–2026 HKDSE Paper 1B Structured Questions (25 Qs)</span></h2>
+          </div>
+        </div>
+        <div class="filter-row" id="ppFilterRow">
+          <button class="btn btn-sm btn-primary" onclick="filterPP('all', this)"><span class="zh">全部年份 2012–2026 (25)</span><span class="en">All Years 2012–2026 (25)</span></button>
+          <button class="btn btn-sm" onclick="filterPP('decay', this)"><span class="zh">衰變定律與半衰期</span><span class="en">Decay Law &amp; Half-Life</span></button>
+          <button class="btn btn-sm" onclick="filterPP('radiation', this)"><span class="zh">輻射性質、應用與安全</span><span class="en">Radiation, Uses &amp; Safety</span></button>
+          <button class="btn btn-sm" onclick="filterPP('nuclear', this)"><span class="zh">質能等效、裂變與聚變</span><span class="en">Mass-Energy, Fission &amp; Fusion</span></button>
+        </div>
+        <div id="ppStructContainer"></div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PART 6: 2012-2026 HKDSE MULTIPLE CHOICE PAST PAPERS                   -->
+      <!-- ===================================================================== -->
+      <section class="section-card" id="part-6">
+        <div class="section-header">
+          <div>
+            <div class="part-badge"><span class="zh">第六部分 • 歷屆試題選擇題</span><span class="en">Part 6 • HKDSE Paper 1A Multiple Choice Bank</span></div>
+            <h2><span class="zh">第六部分：2012–2026 HKDSE 物理卷一甲部多項選擇題互動測驗（共 30 題，每年 2 題完整覆蓋）</span><span class="en">Part 6: 2012–2026 HKDSE Paper 1A Multiple Choice Interactive Quiz (30 Qs, Full 15-Year Coverage)</span></h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.6rem;">
+            <span class="badge b-year" id="mcScoreDisplay" style="font-size:0.88rem;padding:0.35rem 0.75rem;">Score: 0 / 30</span>
+            <button class="btn btn-sm" onclick="resetMcQuiz()"><span class="zh">重設測驗</span><span class="en">Reset Quiz</span></button>
+          </div>
+        </div>
+        <div id="ppMcContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+
+    const KATEX_OPTS = {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    };
+    function renderAllMath(root = document.body) {
+      if (window.renderMathInElement) {
+        renderMathInElement(root, KATEX_OPTS);
+      }
+    }
+
+    // =========================================================================
+    // 1. GLOBAL & LOCAL BILINGUAL TOGGLE, KEYWORDS HIGHLIGHT & THEME
+    // =========================================================================
+    let globalLang = 'zh';
+    function toggleGlobalLang() {
+      globalLang = globalLang === 'zh' ? 'en' : 'zh';
+      document.body.classList.remove('lang-zh', 'lang-en');
+      document.body.classList.add('lang-' + globalLang);
+      document.querySelectorAll('.q-card').forEach(c => c.classList.remove('local-zh', 'local-en'));
+      document.getElementById('globalLangBtn').textContent = globalLang === 'zh' ? '🌐 切換英文 (Switch to English)' : '🌐 切換繁體中文 (Switch to Chinese)';
+    }
+
+    function toggleCardLang(cardId) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      const isCurrentlyZh = card.classList.contains('local-zh') || (!card.classList.contains('local-en') && globalLang === 'zh');
+      card.classList.remove('local-zh', 'local-en');
+      card.classList.add(isCurrentlyZh ? 'local-en' : 'local-zh');
+    }
+
+    let kwOn = true;
+    function toggleKeywords() {
+      kwOn = !kwOn;
+      document.body.classList.toggle('hide-kw', !kwOn);
+      const btn = document.getElementById('kwToggleBtn');
+      btn.innerHTML = kwOn
+        ? '🖍️ <span class="zh">考點關鍵詞高亮：開</span><span class="en">Keywords Highlight: ON</span>'
+        : '🖍️ <span class="zh">考點關鍵詞高亮：關</span><span class="en">Keywords Highlight: OFF</span>';
+    }
+
+    function toggleTheme() {
+      const b = document.body;
+      b.setAttribute('data-theme', b.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    // =========================================================================
+    // 2. CANVAS SETUP & 4 INTERACTIVE SIMULATIONS
+    // =========================================================================
+    function setupCanvas(canvas) {
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(300, rect.width || canvas.parentElement.clientWidth || 640);
+      const h = 280;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    // --- LAB 1: RADIATION SHIELDING & B-FIELD DEFLECTION ---
+    const radState = { mode: 'shield', source: 'mixed', absorber: 'none', leadCm: 1.5, bField: 0.6, particles: [] };
+    function renderRadControls() {
+      const box = document.getElementById('radControls');
+      if (!box) return;
+      if (radState.mode === 'shield') {
+        box.innerHTML = `
+          <div class="ctrl-card">
+            <label><span>Radioactive Source 放射源</span></label>
+            <select onchange="radState.source=this.value;updateRadTelemetry()" style="width:100%;padding:0.25rem;border-radius:6px;background:var(--surface-alt);color:var(--text);border:1px solid var(--border);">
+              <option value="mixed" ${radState.source==='mixed'?'selected':''}>Mixed (α + β⁻ + γ)</option>
+              <option value="alpha" ${radState.source==='alpha'?'selected':''}>Am-241 (Pure α)</option>
+              <option value="beta" ${radState.source==='beta'?'selected':''}>Sr-90 (Pure β⁻)</option>
+              <option value="gamma" ${radState.source==='gamma'?'selected':''}>Co-60 (γ-emitter)</option>
+            </select>
+          </div>
+          <div class="ctrl-card">
+            <label><span>Absorber 阻擋物料</span></label>
+            <select onchange="radState.absorber=this.value;updateRadTelemetry()" style="width:100%;padding:0.25rem;border-radius:6px;background:var(--surface-alt);color:var(--text);border:1px solid var(--border);">
+              <option value="none" ${radState.absorber==='none'?'selected':''}>Air Only 僅空氣</option>
+              <option value="paper" ${radState.absorber==='paper'?'selected':''}>Paper 紙張 (0.1 mm)</option>
+              <option value="aluminium" ${radState.absorber==='aluminium'?'selected':''}>Aluminium 鋁板 (5 mm)</option>
+              <option value="lead" ${radState.absorber==='lead'?'selected':''}>Lead Block 鉛塊</option>
+            </select>
+          </div>
+          <div class="ctrl-card">
+            <label><span>Lead Thickness 鉛厚度 (HVL=1.5 cm)</span><span id="pbVal">${radState.leadCm.toFixed(1)} cm</span></label>
+            <input type="range" min="1.5" max="9.0" step="1.5" value="${radState.leadCm}" oninput="radState.leadCm=parseFloat(this.value);document.getElementById('pbVal').textContent=parseFloat(this.value).toFixed(1)+' cm';updateRadTelemetry()" />
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="ctrl-card">
+            <label><span>Magnetic Field B 磁場強度 (+ = 指向紙內 ⊗)</span><span id="radBVal">${radState.bField.toFixed(2)} T</span></label>
+            <input type="range" min="-1.0" max="1.0" step="0.2" value="${radState.bField}" oninput="radState.bField=parseFloat(this.value);document.getElementById('radBVal').textContent=parseFloat(this.value).toFixed(2)+' T';updateRadTelemetry()" />
+          </div>`;
+      }
+      updateRadTelemetry();
+    }
+    function computeTransmission() {
+      let a = (radState.source === 'mixed' || radState.source === 'alpha') ? 100 : 0;
+      let b = (radState.source === 'mixed' || radState.source === 'beta') ? 100 : 0;
+      let g = (radState.source === 'mixed' || radState.source === 'gamma') ? 100 : 0;
+      if (radState.absorber === 'paper') a = 0;
+      else if (radState.absorber === 'aluminium') { a = 0; b = 0; }
+      else if (radState.absorber === 'lead') { a = 0; b = 0; g = g * Math.pow(0.5, radState.leadCm / 1.5); }
+      return { a, b, g };
+    }
+    function updateRadTelemetry() {
+      const tele = document.getElementById('radTelemetry');
+      if (!tele) return;
+      if (radState.mode === 'shield') {
+        const t = computeTransmission();
+        const gm = Math.round(t.a * 4 + t.b * 3 + t.g * 2 + 15);
+        tele.innerHTML = `
+          <span class="chip">α 穿透: <strong>${t.a.toFixed(0)}%</strong></span>
+          <span class="chip">β⁻ 穿透: <strong>${t.b.toFixed(0)}%</strong></span>
+          <span class="chip">γ 穿透: <strong>${t.g.toFixed(1)}%</strong></span>
+          <span class="chip">GM 計數率: <strong>${gm} Bq (含 15 Bq 本底)</strong></span>`;
+      } else {
+        tele.innerHTML = `
+          <span class="chip">α (+2e, 重): <strong>幅度小、向上偏轉 (左手定則)</strong></span>
+          <span class="chip">β⁻ (−e, 輕): <strong>方向相反、彎曲幅度大得多</strong></span>
+          <span class="chip">γ (不帶電): <strong>直線穿過不偏轉</strong></span>`;
+      }
+    }
+    function toggleRadMode() {
+      radState.mode = radState.mode === 'shield' ? 'deflect' : 'shield';
+      document.getElementById('btnRadMode').innerHTML = radState.mode === 'shield'
+        ? '<span class="zh">切換模式：磁場偏轉</span><span class="en">Switch: B-Field Deflection</span>'
+        : '<span class="zh">切換模式：吸收屏蔽</span><span class="en">Switch: Absorber Shielding</span>';
+      renderRadControls();
+    }
+    function resetRadSim() { radState.source = 'mixed'; radState.absorber = 'none'; radState.leadCm = 1.5; radState.bField = 0.6; renderRadControls(); }
+    function drawRadSim() {
+      const s = setupCanvas(document.getElementById('radCanvas'));
+      if (!s) return;
+      const { ctx, w, h } = s;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      if (radState.mode === 'shield') {
+        const sx = 55, sy = h * 0.5;
+        ctx.fillStyle = '#334155'; ctx.fillRect(sx - 25, sy - 32, 45, 64);
+        ctx.fillStyle = '#eab308'; ctx.fillRect(sx + 10, sy - 12, 14, 24);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Source', sx - 2, sy + 46);
+        const bx = w * 0.48;
+        if (radState.absorber !== 'none') {
+          const bw = radState.absorber === 'paper' ? 6 : (radState.absorber === 'aluminium' ? 18 : 14 + radState.leadCm * 6);
+          ctx.fillStyle = radState.absorber === 'paper' ? '#f8fafc' : (radState.absorber === 'aluminium' ? '#94a3b8' : '#475569');
+          ctx.fillRect(bx - bw * 0.5, 36, bw, h - 72);
+          ctx.fillStyle = '#cbd5e1'; ctx.fillText(radState.absorber.toUpperCase(), bx, 26);
+        }
+        const gx = w - 80;
+        ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.fillRect(gx - 24, sy - 28, 52, 56); ctx.strokeRect(gx - 24, sy - 28, 52, 56);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('GM Tube', gx + 2, sy + 44);
+        if (Math.random() < 0.35) {
+          const pool = radState.source === 'mixed' ? ['a', 'b', 'g'] : [radState.source[0]];
+          radState.particles.push({ x: sx + 25, y: sy + (Math.random() - 0.5) * 20, type: pool[Math.floor(Math.random() * pool.length)], stopped: false });
+        }
+        const t = computeTransmission();
+        for (let i = radState.particles.length - 1; i >= 0; i--) {
+          const p = radState.particles[i];
+          p.x += p.type === 'g' ? 7 : (p.type === 'b' ? 5.2 : 3.4);
+          if (!p.stopped && radState.absorber !== 'none' && Math.abs(p.x - bx) < 8) {
+            const prob = p.type === 'a' ? t.a / 100 : (p.type === 'b' ? t.b / 100 : t.g / 100);
+            if (Math.random() > prob) { radState.particles.splice(i, 1); continue; }
+            p.stopped = true;
+          }
+          if (p.x > gx - 24) { radState.particles.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.type === 'a' ? 5 : (p.type === 'b' ? 3.5 : 2.5), 0, Math.PI * 2);
+          ctx.fillStyle = p.type === 'a' ? '#ef4444' : (p.type === 'b' ? '#38bdf8' : '#22c55e');
+          ctx.fill();
+        }
+      } else {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'; ctx.font = '14px sans-serif';
+        for (let x = 120; x < w - 30; x += 48) for (let y = 30; y < h - 20; y += 48) ctx.fillText(radState.bField >= 0 ? '⊗' : '⊙', x, y);
+        const sx = 60, sy = h * 0.5;
+        ctx.fillStyle = '#eab308'; ctx.fillRect(sx - 18, sy - 18, 36, 36);
+        const drawTrack = (color, curv, label) => {
+          ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(sx + 18, sy);
+          for (let dx = 0; dx < w - 120; dx += 6) {
+            const y = sy - curv * (dx * dx) * 0.00075;
+            if (y < 14 || y > h - 14) break;
+            ctx.lineTo(sx + 18 + dx, y);
+          }
+          ctx.stroke();
+          ctx.fillStyle = color; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(label, w - 165, sy - curv * 82);
+        };
+        drawTrack('#22c55e', 0, 'γ (Undeflected)');
+        drawTrack('#ef4444', radState.bField * 0.45, 'α (+2e, Small curve)');
+        drawTrack('#38bdf8', -radState.bField * 1.35, 'β⁻ (−e, Sharp opposite)');
+      }
+    }
+
+    // --- LAB 2: MONTE CARLO HALF-LIFE ---
+    const TOTAL_N = 400;
+    const decayState = { nuclei: new Array(TOTAL_N).fill(true), elapsed: 0, paused: false, history: [{ t: 0, n: TOTAL_N }], lastTick: performance.now() };
+    function updateDecayParams() {
+      document.getElementById('hlVal').textContent = parseFloat(document.getElementById('hlSlider').value).toFixed(1) + ' s';
+      document.getElementById('bgVal').textContent = document.getElementById('bgSlider').value + ' Bq';
+    }
+    function toggleDecayPause() { decayState.paused = !decayState.paused; }
+    function resetDecaySim() { decayState.nuclei = new Array(TOTAL_N).fill(true); decayState.elapsed = 0; decayState.history = [{ t: 0, n: TOTAL_N }]; decayState.lastTick = performance.now(); }
+    function drawDecaySim() {
+      const s = setupCanvas(document.getElementById('decayCanvas'));
+      if (!s) return;
+      const { ctx, w, h } = s;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      const now = performance.now();
+      const dt = Math.min(0.1, (now - decayState.lastTick) / 1000);
+      decayState.lastTick = now;
+      const hl = parseFloat(document.getElementById('hlSlider').value);
+      const bg = parseFloat(document.getElementById('bgSlider').value);
+      const lambda = Math.LN2 / hl;
+      if (!decayState.paused && decayState.elapsed < 28) {
+        decayState.elapsed += dt;
+        const pDecay = 1 - Math.exp(-lambda * dt);
+        for (let i = 0; i < TOTAL_N; i++) if (decayState.nuclei[i] && Math.random() < pDecay) decayState.nuclei[i] = false;
+        const rem = decayState.nuclei.filter(Boolean).length;
+        if (decayState.elapsed - decayState.history[decayState.history.length - 1].t >= 0.25) decayState.history.push({ t: decayState.elapsed, n: rem });
+      }
+      const cell = 10.5;
+      for (let i = 0; i < TOTAL_N; i++) {
+        const r = Math.floor(i / 20), c = i % 20;
+        ctx.beginPath(); ctx.arc(24 + c * cell + 5, 34 + r * cell + 5, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = decayState.nuclei[i] ? '#14b8a6' : '#334155'; ctx.fill();
+      }
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Teal = Undecayed | Grey = Decayed', 24, 20);
+      const px = 265, py = 34, pw = w - px - 24, ph = 205;
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, py + ph); ctx.lineTo(px + pw, py + ph); ctx.stroke();
+      ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([5, 4]); ctx.beginPath();
+      for (let x = 0; x <= pw; x += 4) {
+        const t = (x / pw) * 24;
+        const y = py + ph - Math.exp(-lambda * t) * ph;
+        x === 0 ? ctx.moveTo(px + x, y) : ctx.lineTo(px + x, y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.5; ctx.beginPath();
+      decayState.history.forEach((pt, idx) => {
+        const x = px + Math.min(1, pt.t / 24) * pw;
+        const y = py + ph - (pt.n / TOTAL_N) * ph;
+        idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.fillStyle = '#cbd5e1'; ctx.fillText('N(t) vs t (Green = Simulated, Amber = Theory)', px + 8, 20);
+      const rem = decayState.nuclei.filter(Boolean).length;
+      document.getElementById('decayTelemetry').innerHTML = `
+        <span class="chip">時間 t: <strong>${decayState.elapsed.toFixed(1)} s</strong></span>
+        <span class="chip">未衰變 N: <strong>${rem} / 400</strong></span>
+        <span class="chip">衰變常數 λ: <strong>${lambda.toFixed(3)} s⁻¹</strong></span>
+        <span class="chip">量度計數率 (A + Bg): <strong>${(lambda * rem + bg).toFixed(1)} Bq</strong></span>`;
+    }
+
+    // --- LAB 3: THICKNESS GAUGE & CARBON-14 DATING ---
+    const appState = { mode: 'gauge', sheetMm: 1.2, c14Percent: 25 };
+    function renderAppControls() {
+      const box = document.getElementById('appControls');
+      if (!box) return;
+      if (appState.mode === 'gauge') {
+        box.innerHTML = `<div class="ctrl-card"><label><span>鋁片厚度 (Sr-90 β⁻ 放射源)</span><span id="shVal">${appState.sheetMm.toFixed(1)} mm</span></label><input type="range" min="0.2" max="4.0" step="0.2" value="${appState.sheetMm}" oninput="appState.sheetMm=parseFloat(this.value);document.getElementById('shVal').textContent=parseFloat(this.value).toFixed(1)+' mm';updateAppTelemetry()" /></div>`;
+      } else {
+        box.innerHTML = `<div class="ctrl-card"><label><span>剩餘碳-14 活度比例 (t½ = 5730 年)</span><span id="c14Val">${appState.c14Percent}%</span></label><input type="range" min="3.125" max="100" step="3.125" value="${appState.c14Percent}" oninput="appState.c14Percent=parseFloat(this.value);document.getElementById('c14Val').textContent=parseFloat(this.value).toFixed(2)+'%';updateAppTelemetry()" /></div>`;
+      }
+      updateAppTelemetry();
+    }
+    function updateAppTelemetry() {
+      const tele = document.getElementById('appTelemetry');
+      if (!tele) return;
+      if (appState.mode === 'gauge') {
+        const rate = Math.round(800 * Math.exp(-0.95 * appState.sheetMm));
+        const st = Math.abs(appState.sheetMm - 1.2) <= 0.2 ? '標準厚度 (1.2 mm)' : (appState.sheetMm > 1.4 ? '過厚 → 增加滾輪壓力' : '過薄 → 減小滾輪壓力');
+        tele.innerHTML = `<span class="chip">探測器計數率: <strong>${rate} counts/s</strong></span><span class="chip">自動控制反饋: <strong>${st}</strong></span>`;
+      } else {
+        const hl = Math.log(100 / appState.c14Percent) / Math.LN2;
+        tele.innerHTML = `<span class="chip">經歷半衰期數: <strong>${hl.toFixed(2)} t½</strong></span><span class="chip">推算古物年齡: <strong>${Math.round(hl * 5730).toLocaleString()} 年</strong></span>`;
+      }
+    }
+    function toggleAppMode() {
+      appState.mode = appState.mode === 'gauge' ? 'c14' : 'gauge';
+      document.getElementById('btnAppMode').innerHTML = appState.mode === 'gauge'
+        ? '<span class="zh">切換模式：碳-14 斷代</span><span class="en">Switch: C-14 Dating</span>'
+        : '<span class="zh">切換模式：工業測厚儀</span><span class="en">Switch: Thickness Gauge</span>';
+      renderAppControls();
+    }
+    function resetAppSim() { appState.sheetMm = 1.2; appState.c14Percent = 25; renderAppControls(); }
+    function drawAppSim() {
+      const s = setupCanvas(document.getElementById('appCanvas'));
+      if (!s) return;
+      const { ctx, w, h } = s;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      if (appState.mode === 'gauge') {
+        ctx.fillStyle = '#64748b';
+        ctx.beginPath(); ctx.arc(w * 0.35, 85, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(w * 0.35, 195, 24, 0, Math.PI * 2); ctx.fill();
+        const sh = 4 + appState.sheetMm * 4;
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(40, 140 - sh * 0.5, w - 80, sh);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(w * 0.65 - 18, 48, 36, 24);
+        ctx.fillStyle = '#22c55e'; ctx.fillRect(w * 0.65 - 22, 205, 44, 28);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Sr-90 (β⁻)', w * 0.65, 40); ctx.fillText('GM Detector', w * 0.65, 248); ctx.fillText('Rollers 滾輪', w * 0.35, 50);
+      } else {
+        const hl = Math.log(100 / appState.c14Percent) / Math.LN2;
+        const yr = Math.round(hl * 5730);
+        const gx = 55, gy = 34, gw = w - 110, gh = 200;
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
+        ctx.strokeStyle = '#14b8a6'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let x = 0; x <= gw; x += 4) {
+          const tYr = (x / gw) * 30000;
+          const y = gy + gh - Math.pow(0.5, tYr / 5730) * gh;
+          x === 0 ? ctx.moveTo(gx + x, y) : ctx.lineTo(gx + x, y);
+        }
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(gx + Math.min(1, yr / 30000) * gw, gy + gh - (appState.c14Percent / 100) * gh, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b'; ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`推算年齡: ${yr.toLocaleString()} 年 (${appState.c14Percent.toFixed(1)}% C-14)`, gx + 12, gy + 18);
+      }
+    }
+
+    // --- LAB 4: U-235 FISSION REACTOR ---
+    const reactorState = { atoms: [], neutrons: [], fissionCount: 0 };
+    function resetReactorSim() {
+      reactorState.atoms = []; reactorState.neutrons = []; reactorState.fissionCount = 0;
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) reactorState.atoms.push({ x: 0.14 + c * 0.09, y: 0.22 + r * 0.15, intact: true });
+      updateReactorTelemetry();
+    }
+    function injectThermalNeutron() { reactorState.neutrons.push({ x: 0.05, y: 0.25 + Math.random() * 0.5, vx: 0.006, vy: (Math.random() - 0.5) * 0.002 }); }
+    function getReactorMetrics() {
+      const rodPct = parseFloat(document.getElementById('rodSlider').value);
+      const modPct = parseFloat(document.getElementById('modSlider').value);
+      const kFactor = 2.4 * (modPct / 100) * (1 - rodPct / 100);
+      return { rodPct, modPct, kFactor, intact: reactorState.atoms.filter(a => a.intact).length, energyMeV: reactorState.fissionCount * 200 };
+    }
+    function updateReactorTelemetry() {
+      const m = getReactorMetrics();
+      document.getElementById('rodVal').textContent = m.rodPct + '%';
+      document.getElementById('modVal').textContent = m.modPct + '%';
+      const st = m.kFactor > 1.08 ? '超臨界 (功率急升)' : (m.kFactor >= 0.92 ? '臨界穩態 (k ≈ 1.0)' : '次臨界 (反應減弱)');
+      document.getElementById('reactorTelemetry').innerHTML = `
+        <span class="chip">中子倍增因數 k: <strong>${m.kFactor.toFixed(2)} (${st})</strong></span>
+        <span class="chip">未裂變 U-235: <strong>${m.intact} / 45</strong></span>
+        <span class="chip">釋放總核能: <strong>${m.energyMeV.toLocaleString()} MeV</strong></span>`;
+    }
+    function drawReactorSim() {
+      const s = setupCanvas(document.getElementById('reactorCanvas'));
+      if (!s) return;
+      const { ctx, w, h } = s;
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      const m = getReactorMetrics();
+      const rodDepth = (m.rodPct / 100) * (h * 0.78);
+      ctx.fillStyle = '#64748b';
+      [0.27, 0.50, 0.73].forEach(rx => ctx.fillRect(rx * w - 6, 10, 12, rodDepth));
+      for (const a of reactorState.atoms) {
+        if (!a.intact) continue;
+        ctx.beginPath(); ctx.arc(a.x * w, a.y * h, 10, 0, Math.PI * 2); ctx.fillStyle = '#14b8a6'; ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('U', a.x * w, a.y * h + 3);
+      }
+      for (let i = reactorState.neutrons.length - 1; i >= 0; i--) {
+        const n = reactorState.neutrons[i]; n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > 1 || n.y < 0.05 || n.y > 0.95) { reactorState.neutrons.splice(i, 1); continue; }
+        if ([0.27, 0.50, 0.73].some(rx => Math.abs(n.x - rx) < 0.015 && n.y * h < rodDepth + 12)) { reactorState.neutrons.splice(i, 1); continue; }
+        for (const a of reactorState.atoms) {
+          if (a.intact && Math.hypot((n.x - a.x) * w, (n.y - a.y) * h) < 13) {
+            if (Math.random() < m.modPct / 100) {
+              a.intact = false; reactorState.fissionCount++; reactorState.neutrons.splice(i, 1);
+              for (let k = 0; k < 2; k++) {
+                const ang = (Math.random() - 0.5) * Math.PI * 1.4;
+                reactorState.neutrons.push({ x: a.x, y: a.y, vx: Math.cos(ang) * 0.006, vy: Math.sin(ang) * 0.006 });
+              }
+              updateReactorTelemetry();
+            }
+            break;
+          }
+        }
+        ctx.beginPath(); ctx.arc(n.x * w, n.y * h, 4, 0, Math.PI * 2); ctx.fillStyle = '#fbbf24'; ctx.fill();
+      }
+    }
+
+    // =========================================================================
+    // 3. PART 2: 10 WORKED EXAMPLES DATA & RENDERER
+    // =========================================================================
+    const workedExamples = [
+      {
+        topicZh: '考點一：三種輻射的吸收實驗推斷', topicEn: 'Concept 1: Radiation Identification via Absorbers',
+        qZh: '某未知放射源置於蓋革-米勒計數器前 3 cm 處。在無阻擋物時錄得 520 cpm；放入一張紙後讀數變為 518 cpm；改放 5 mm 鋁板後讀數降至 145 cpm；改放 3 cm 鉛板後讀數為 52 cpm。已知本底計數率為 20 cpm。試推斷該放射源放出的輻射種類。',
+        qEn: 'An unknown source is placed 3 cm in front of a GM tube. Count rates recorded are: no absorber = 520 cpm; paper = 518 cpm; 5 mm Al = 145 cpm; 3 cm Pb = 52 cpm. Background rate is 20 cpm. Deduce the radiations emitted.',
+        solZh: '1. <span class="kw">沒有 $\\alpha$ 輻射</span>：放入一張紙後計數率（520 → 518 cpm）沒有顯著下降（僅為隨機漲落）。<br/>2. <span class="kw">含有 $\\beta$ 輻射</span>：加入 5 mm 鋁板後計數率大幅下降（518 → 145 cpm），顯示 $\\beta$ 粒子被鋁板阻擋。<br/>3. <span class="kw">含有 $\\gamma$ 輻射</span>：穿過 5 mm 鋁板後讀數（145 cpm）仍遠高於本底（20 cpm），且需 3 cm 鉛板才進一步削弱至 52 cpm。結論：放出 <strong>$\\beta$ 和 $\\gamma$ 輻射</strong>。',
+        solEn: '1. <span class="kw">No $\\alpha$ radiation</span>: adding paper causes no significant drop (520 $\\to$ 518 cpm, mere random fluctuation).<br/>2. <span class="kw">Contains $\\beta$ radiation</span>: 5 mm Al causes a sharp drop (518 $\\to$ 145 cpm).<br/>3. <span class="kw">Contains $\\gamma$ radiation</span>: count rate after 5 mm Al (145 cpm) remains well above background (20 cpm) and is reduced by 3 cm Pb. Conclusion: emits <strong>$\\beta$ and $\\gamma$</strong>.'
+      },
+      {
+        topicZh: '考點二：磁場與電場中的輻射軌跡', topicEn: 'Concept 2: Deflection in Magnetic & Electric Fields',
+        qZh: '一束包含 $\\alpha$、$\\beta^-$ 及 $\\gamma$ 的輻射水平向右射入一個指向紙面外的均勻磁場（$\\odot$）。描述三種輻射的偏轉方向及偏轉半徑比較。',
+        qEn: 'A beam containing $\\alpha$, $\\beta^-$, and $\\gamma$ enters horizontally to the right into a uniform magnetic field pointing out of the page ($\\odot$). Describe their deflection directions and compare their radii of curvature.',
+        solZh: '• <strong>$\\alpha$ 粒子（帶正電）</strong>：根據弗萊明左手定則，磁場向外、電流向右，受力<span class="kw">向下偏轉</span>，因質量大，彎曲半徑<span class="kw">較大（弧度平緩）</span>。<br/>• <strong>$\\beta^-$ 粒子（帶負電）</strong>：等效電流向左，受力<span class="kw">向上偏轉</span>，因質量極小，彎曲半徑<span class="kw">小得多（急劇彎曲）</span>。<br/>• <strong>$\\gamma$ 射線（不帶電）</strong>：<span class="kw">不偏轉</span>，沿直線前進。',
+        solEn: '• <strong>$\\alpha$ particles ($+2e$)</strong>: By Fleming’s LHR, deflected <span class="kw">downwards</span> with a <span class="kw">large radius of curvature</span> due to large mass.<br/>• <strong>$\\beta^-$ particles ($-e$)</strong>: Conventional current points left $\\to$ deflected <span class="kw">upwards</span> with a <span class="kw">much smaller radius</span>.<br/>• <strong>$\\gamma$ rays (neutral)</strong>: <span class="kw">Undeflected</span> (straight line).'
+      },
+      {
+        topicZh: '考點三：放射性衰變系列計算', topicEn: 'Concept 3: Radioactive Decay Series',
+        qZh: '釷-232 ($^{232}_{90}\\text{Th}$) 經過一系列衰變後最終成為穩定的鉛-208 ($^{208}_{82}\\text{Pb}$)。求此過程中放出的 $\\alpha$ 粒子及 $\\beta^-$ 粒子數目。',
+        qEn: 'Thorium-232 ($^{232}_{90}\\text{Th}$) decays through a series of emissions into stable Lead-208 ($^{208}_{82}\\text{Pb}$). Find the number of $\\alpha$ and $\\beta^-$ particles emitted.',
+        solZh: '設放出 $x$ 個 $\\alpha$ 粒子及 $y$ 個 $\\beta^-$ 粒子：<br/>1. <strong>質量數 $A$ 守恆</strong>：$232 = 208 + 4x + 0y \\implies 4x = 24 \\implies x = \\mathbf{6\\text{ 個 }\\alpha\\text{ 粒子}}$。<br/>2. <strong>原子序數 $Z$ 守恆</strong>：$90 = 82 + 2(6) - 1(y) \\implies 90 = 94 - y \\implies y = \\mathbf{4\\text{ 個 }\\beta^-\\text{ 粒子}}$。',
+        solEn: 'Let $x$ = number of $\\alpha$ and $y$ = number of $\\beta^-$:<br/>1. <strong>Mass number $A$</strong>: $232 = 208 + 4x \\implies x = \\mathbf{6\\ \\alpha\\text{ particles}}$.<br/>2. <strong>Atomic number $Z$</strong>: $90 = 82 + 2(6) - y \\implies y = \\mathbf{4\\ \\beta^-\\text{ particles}}$.'
+      },
+      {
+        topicZh: '考點四：計及本底輻射的半衰期計算', topicEn: 'Concept 4: Half-Life with Background Radiation',
+        qZh: '某實驗中，GM 計數器錄得初始總計數率為 $680\\text{ Bq}$，$18\\text{ 分鐘}$後總計數率降至 $110\\text{ Bq}$。若環境本底計數率為 $30\\text{ Bq}$，求該同位素的半衰期。',
+        qEn: 'In an experiment, a GM counter records an initial total count rate of $680\\text{ Bq}$, falling to $110\\text{ Bq}$ after $18\\text{ minutes}$. Given background rate $= 30\\text{ Bq}$, find the half-life.',
+        solZh: '1. <span class="kw">減去本底計數率</span>：$C_0 = 680 - 30 = 650\\text{ Bq}$；$C_{18} = 110 - 30 = 80\\text{ Bq}$。<br/>2. 代入衰變公式：$80 = 650 \\left(\\frac{1}{2}\\right)^{\\frac{18}{t_{1/2}}} \\implies \\left(\\frac{1}{2}\\right)^{\\frac{18}{t_{1/2}}} = \\frac{8}{65}$。<br/>3. 兩邊取對數：$\\frac{18}{t_{1/2}} = \\frac{\\ln(8/65)}{\\ln(0.5)} = 3.022 \\implies t_{1/2} = \\mathbf{5.96\\text{ 分鐘}}$。',
+        solEn: '1. <span class="kw">Subtract background</span>: $C_0 = 680 - 30 = 650\\text{ Bq}$; $C_{18} = 110 - 30 = 80\\text{ Bq}$.<br/>2. $80 = 650(0.5)^{18/t_{1/2}} \\implies 18/t_{1/2} = \\ln(8/65)/\\ln(0.5) = 3.022 \\implies t_{1/2} = \\mathbf{5.96\\text{ min}}$.'
+      },
+      {
+        topicZh: '考點五：放射活度 $A = \\lambda N$ 與摩爾數換算', topicEn: 'Concept 5: Activity $A = \\lambda N$ & Avogadro Constant',
+        qZh: '已知鈷-60 ($^{60}_{27}\\text{Co}$) 的半衰期為 $5.27\\text{ 年}$。求質量為 $1.00\\ \\mu\\text{g}$ 的純鈷-60 樣本的放射活度。（亞佛加德羅常數 $N_A = 6.02 \\times 10^{23}\\text{ mol}^{-1}$，$1\\text{ 年} = 3.15 \\times 10^7\\text{ s}$）',
+        qEn: 'Cobalt-60 ($^{60}_{27}\\text{Co}$) has a half-life of $5.27\\text{ years}$. Calculate the activity of a $1.00\\ \\mu\\text{g}$ pure Co-60 sample. ($N_A = 6.02 \\times 10^{23}\\text{ mol}^{-1}$, $1\\text{ yr} = 3.15 \\times 10^7\\text{ s}$)',
+        solZh: '1. 原子核數目：$N = \\frac{1.00 \\times 10^{-6}}{60} \\times 6.02 \\times 10^{23} = 1.003 \\times 10^{16}$。<br/>2. 衰變常數：$\\lambda = \\frac{\\ln 2}{5.27 \\times 3.15 \\times 10^7} = 4.175 \\times 10^{-9}\\text{ s}^{-1}$。<br/>3. 放射活度：$A = \\lambda N = (4.175 \\times 10^{-9})(1.003 \\times 10^{16}) = \\mathbf{4.19 \\times 10^7\\text{ Bq}}$。',
+        solEn: '1. $N = \\frac{1.00 \\times 10^{-6}}{60} \\times 6.02 \\times 10^{23} = 1.003 \\times 10^{16}$.<br/>2. $\\lambda = \\frac{\\ln 2}{5.27 \\times 3.15 \\times 10^7} = 4.175 \\times 10^{-9}\\text{ s}^{-1}$.<br/>3. $A = \\lambda N = \\mathbf{4.19 \\times 10^7\\text{ Bq}}$.'
+      },
+      {
+        topicZh: '考點六：碳-14 考古斷代法', topicEn: 'Concept 6: Radiocarbon Dating',
+        qZh: '一塊出土古木的碳-14 修正比活度為每克每分鐘 $3.8\\text{ 次衰變}$，而現代同類新鮮木材為每克每分鐘 $15.2\\text{ 次衰變}$。已知碳-14 半衰期為 $5730\\text{ 年}$，求該古木的年齡。',
+        qEn: 'An excavated wooden artifact has a corrected C-14 specific activity of $3.8\\text{ decays min}^{-1}\\text{ g}^{-1}$, compared to $15.2\\text{ decays min}^{-1}\\text{ g}^{-1}$ in fresh wood. Given $t_{1/2} = 5730\\text{ yr}$, find its age.',
+        solZh: '比活度比例：$\\frac{A}{A_0} = \\frac{3.8}{15.2} = \\frac{1}{4} = \\left(\\frac{1}{2}\\right)^2$。<br/>即經歷了 $2$ 個半衰期，古木年齡 $t = 2 \\times 5730 = \\mathbf{11\\,460\\text{ 年}}$。',
+        solEn: 'Ratio: $\\frac{A}{A_0} = \\frac{3.8}{15.2} = \\frac{1}{4} = \\left(\\frac{1}{2}\\right)^2 \\implies 2$ half-lives elapsed. Age $= 2 \\times 5730 = \\mathbf{11\\,460\\text{ years}}$.'
+      },
+      {
+        topicZh: '考點七：醫學示蹤劑選用準則', topicEn: 'Concept 7: Selection of Medical Radioisotopes',
+        qZh: '醫院替病人檢查腎臟功能時，將微量放射性同位素注入血液。下表列出三種同位素，試選出最合適的一種並解釋原因：<br/>X：$\\alpha$ 放射源，$t_{1/2} = 4\\text{ 小時}$ ｜ Y：$\\gamma$ 放射源，$t_{1/2} = 6\\text{ 小時}$ ｜ Z：$\\gamma$ 放射源，$t_{1/2} = 30\\text{ 年}$。',
+        qEn: 'A radioisotope is injected into a patient’s bloodstream to trace kidney function. Choose the most suitable isotope and justify:<br/>X: $\\alpha$, $t_{1/2} = 4\\text{ h}$ | Y: $\\gamma$, $t_{1/2} = 6\\text{ h}$ | Z: $\\gamma$, $t_{1/2} = 30\\text{ yr}$.',
+        solZh: '應選用 <strong>同位素 Y</strong>：<br/>1. <span class="kw">放射 $\\gamma$ 射線</span>：穿透力強，能穿出人體到達體外探測器；且電離能力弱，對體內健康細胞損害最小（X 的 $\\alpha$ 粒子無法穿出體外且電離破壞極強）。<br/>2. <span class="kw">半衰期短（6 小時）</span>：足以完成掃描並於檢查後迅速衰變，避免病人長期受輻射照射（Z 的 30 年半衰期過長）。',
+        solEn: 'Choose <strong>Isotope Y</strong>:<br/>1. <span class="kw">Emits $\\gamma$ rays</span>: high penetrating power escapes the body to reach external detectors while low ionizing power minimizes tissue damage.<br/>2. <span class="kw">Short half-life (6 h)</span>: long enough for imaging, yet decays rapidly afterward so the patient is not exposed for years.'
+      },
+      {
+        topicZh: '考點八：結合能與質量虧損計算', topicEn: 'Concept 8: Binding Energy & Mass Defect',
+        qZh: '已知質子質量 $m_p = 1.00728\\text{ u}$，中子質量 $m_n = 1.00867\\text{ u}$，碳-12 原子核 ($^{12}_6\\text{C}$) 質量為 $11.99671\\text{ u}$。計算碳-12 原子核的總結合能（以 $\\text{MeV}$ 表示）及每核子平均結合能。',
+        qEn: 'Given $m_p = 1.00728\\text{ u}$, $m_n = 1.00867\\text{ u}$, and nuclear mass of $^{12}_6\\text{C} = 11.99671\\text{ u}$. Find the total binding energy and binding energy per nucleon in $\\text{MeV}$.',
+        solZh: '1. $^{12}_6\\text{C}$ 含 6 個質子及 6 個中子，質量虧損：$\\Delta m = 6(1.00728 + 1.00867) - 11.99671 = 12.09570 - 11.99671 = 0.09899\\text{ u}$。<br/>2. 總結合能：$E_B = 0.09899 \\times 931.5 = \\mathbf{92.21\\text{ MeV}}$。<br/>3. 每核子結合能：$\\frac{92.21}{12} = \\mathbf{7.68\\text{ MeV}}$。',
+        solEn: '1. $\\Delta m = 6(1.00728 + 1.00867) - 11.99671 = 0.09899\\text{ u}$.<br/>2. Total $E_B = 0.09899 \\times 931.5 = \\mathbf{92.21\\text{ MeV}}$.<br/>3. Per nucleon $= 92.21 / 12 = \\mathbf{7.68\\text{ MeV}}$.'
+      },
+      {
+        topicZh: '考點九：核裂變反應堆功率計算', topicEn: 'Concept 9: Fission Reactor Power Output',
+        qZh: '某核裂變反應堆以鈾-235 為燃料，每次裂變釋放 $200\\text{ MeV}$ 能量。若反應堆熱功率為 $1200\\text{ MW}$，求反應堆每日消耗的鈾-235 質量。（$1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$）',
+        qEn: 'A nuclear reactor uses U-235 releasing $200\\text{ MeV}$ per fission. If its thermal power is $1200\\text{ MW}$, find the mass of U-235 consumed per day.',
+        solZh: '1. 每日總釋放能量：$E = (1200 \\times 10^6)(86400) = 1.0368 \\times 10^{14}\\text{ J}$。<br/>2. 每次裂變能量：$E_1 = 200 \\times 1.60 \\times 10^{-13} = 3.20 \\times 10^{-11}\\text{ J}$。<br/>3. 每日裂變原子核數：$N = \\frac{1.0368 \\times 10^{14}}{3.20 \\times 10^{-11}} = 3.24 \\times 10^{24}$ 個。<br/>4. 消耗質量：$m = \\frac{3.24 \\times 10^{24}}{6.02 \\times 10^{23}} \\times 235\\text{ g} = \\mathbf{1265\\text{ g} \\approx 1.26\\text{ kg}}$。',
+        solEn: '1. $E_{\\text{day}} = (1200 \\times 10^6)(86400) = 1.0368 \\times 10^{14}\\text{ J}$.<br/>2. $E_1 = 3.20 \\times 10^{-11}\\text{ J} \\implies N = 3.24 \\times 10^{24}$ fissions.<br/>3. $m = \\frac{3.24 \\times 10^{24}}{6.02 \\times 10^{23}} \\times 0.235 = \\mathbf{1.26\\text{ kg}}$.'
+      },
+      {
+        topicZh: '考點十：核聚變反應能量與條件', topicEn: 'Concept 10: Nuclear Fusion Energy & Conditions',
+        qZh: '考慮氘-氚核聚變反應：$^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$。已知原子核質量：$^2_1\\text{H} = 2.01355\\text{ u}$，$^3_1\\text{H} = 3.01550\\text{ u}$，$^4_2\\text{He} = 4.00151\\text{ u}$，$^1_0\\text{n} = 1.00867\\text{ u}$。計算每次聚變釋放的能量（以 $\\text{J}$ 表示）。',
+        qEn: 'For $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$, given nuclear masses $2.01355\\text{ u}$, $3.01550\\text{ u}$, $4.00151\\text{ u}$, and $1.00867\\text{ u}$. Calculate the energy released in $\\text{J}$.',
+        solZh: '1. 質量虧損：$\\Delta m = (2.01355 + 3.01550) - (4.00151 + 1.00867) = 5.02905 - 5.01018 = 0.01887\\text{ u}$。<br/>2. 釋放能量（$\\text{MeV}$）：$\\Delta E = 0.01887 \\times 931.5 = 17.58\\text{ MeV}$。<br/>3. 換算為焦耳：$\\Delta E = 17.58 \\times 1.60 \\times 10^{-13} = \\mathbf{2.81 \\times 10^{-12}\\text{ J}}$。',
+        solEn: '1. $\\Delta m = (2.01355 + 3.01550) - (4.00151 + 1.00867) = 0.01887\\text{ u}$.<br/>2. $\\Delta E = 0.01887 \\times 931.5 = 17.58\\text{ MeV} = \\mathbf{2.81 \\times 10^{-12}\\text{ J}}$.'
+      }
+    ];
+
+    function renderWorkedExamples() {
+      const box = document.getElementById('examplesContainer');
+      box.innerHTML = workedExamples.map((ex, i) => `
+        <div class="q-card" id="ex-card-${i}">
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge b-topic"><span class="zh">例題 ${i + 1}</span><span class="en">Example ${i + 1}</span></span>
+              <strong><span class="zh">${ex.topicZh}</span><span class="en">${ex.topicEn}</span></strong>
+            </div>
+            <button class="btn btn-sm" onclick="toggleCardLang('ex-card-${i}')">中 / Eng</button>
+          </div>
+          <p><span class="zh">${ex.qZh}</span><span class="en">${ex.qEn}</span></p>
+          <button class="btn btn-sm btn-primary" onclick="toggleDrawer('ex-sol-${i}')">📖 <span class="zh">顯示詳解</span><span class="en">Show Solution</span></button>
+          <div class="drawer" id="ex-sol-${i}"><span class="zh">${ex.solZh}</span><span class="en">${ex.solEn}</span></div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 4. PARTS 3 & 4: 10 GRADED EXERCISES
+    // =========================================================================
+    const gradedExercises = [
+      {
+        lv: 1, topicZh: '基礎：核衰變方程配平', topicEn: 'Foundation: Balancing Nuclear Equations',
+        qZh: '釙-210 ($^{210}_{84}\\text{Po}$) 進行 $\\alpha$ 衰變生成穩定的鉛同位素；而鉍-210 ($^{210}_{83}\\text{Bi}$) 則進行 $\\beta^-$ 衰變生成釙-210。寫出這兩個核衰變方程。',
+        qEn: 'Polonium-210 ($^{210}_{84}\\text{Po}$) undergoes $\\alpha$-decay into stable lead; Bismuth-210 ($^{210}_{83}\\text{Bi}$) undergoes $\\beta^-$-decay into Po-210. Write both balanced nuclear equations.',
+        hintZh: '提示：$\\alpha$ 粒子為 $^4_2\\text{He}$，$\\beta^-$ 粒子為 $^0_{-1}\\text{e}$。確保左右兩邊上標（$A$）及下標（$Z$）總和相等。',
+        hintEn: 'Hint: $\\alpha = {}^4_2\\text{He}$, $\\beta^- = {}^0_{-1}\\text{e}$. Ensure total mass number $A$ and atomic number $Z$ balance on both sides.',
+        msZh: '(1) $^{210}_{84}\\text{Po} \\to {}^{206}_{82}\\text{Pb} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(2) $^{210}_{83}\\text{Bi} \\to {}^{210}_{84}\\text{Po} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(1) $^{210}_{84}\\text{Po} \\to {}^{206}_{82}\\text{Pb} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(2) $^{210}_{83}\\text{Bi} \\to {}^{210}_{84}\\text{Po} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        lv: 1, topicZh: '基礎：半衰期與剩餘分數', topicEn: 'Foundation: Half-Life & Remaining Fraction',
+        qZh: '某放射性樣本的半衰期為 $6.0\\text{ 天}$。經過 $24.0\\text{ 天}$ 後，原有的放射性原子核有多少分數「已經衰變」？',
+        qEn: 'A radioactive sample has a half-life of $6.0\\text{ days}$. What fraction of the original nuclei has DECAYED after $24.0\\text{ days}$?',
+        hintZh: '提示：先求經歷的半衰期數目 $n = 24.0 / 6.0 = 4$，注意題目問的是「已衰變」而非「剩餘」！',
+        hintEn: 'Hint: Number of half-lives $n = 24.0 / 6.0 = 4$. Note the question asks for the DECAYED fraction, not remaining!',
+        msZh: '經歷半衰期數 $= \\frac{24.0}{6.0} = 4$ <span class="mark-tag">[1M]</span><br/>未衰變剩餘分數 $= \\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16}$；已衰變分數 $= 1 - \\frac{1}{16} = \\mathbf{\\frac{15}{16}}$ <span class="mark-tag">[1A]</span>',
+        msEn: 'Half-lives $= 24.0 / 6.0 = 4$ <span class="mark-tag">[1M]</span><br/>Remaining $= (1/2)^4 = 1/16$; Decayed $= 1 - 1/16 = \\mathbf{15/16}$ <span class="mark-tag">[1A]</span>'
+      },
+      {
+        lv: 1, topicZh: '基礎：本底輻射來源與特性', topicEn: 'Foundation: Background Radiation',
+        qZh: '即使實驗室內沒有任何人工放射源，蓋革-米勒計數器仍錄得平均每分鐘 $24\\text{ 次}$ 的讀數。(a) 舉出兩個本底輻射的自然來源。(b) 為何每分鐘的讀數會在 $20$ 至 $28$ 之間波動？',
+        qEn: 'Even with no artificial sources in the lab, a GM counter records an average of $24\\text{ cpm}$. (a) State two natural sources of background radiation. (b) Why does the reading fluctuate between $20$ and $28$ each minute?',
+        hintZh: '提示：(a) 宇宙射線、岩石及土壤中的放射性物質（如氡氣）；(b) 放射衰變的本質特性。',
+        hintEn: 'Hint: (a) Cosmic rays, rocks/soil/radon gas; (b) Fundamental nature of radioactive decay.',
+        msZh: '(a) <span class="kw">宇宙射線 (cosmic rays)</span> 及 <span class="kw">岩石／泥土／建築材料中的放射性物質（如氡氣 radon gas）</span> <span class="mark-tag">[1A+1A]</span><br/>(b) 因為放射衰變具有<span class="kw">隨機性 (random nature)</span> <span class="mark-tag">[1A]</span>',
+        msEn: '(a) <span class="kw">Cosmic rays</span> and <span class="kw">radioactive rocks/soil/radon gas</span> <span class="mark-tag">[1A+1A]</span><br/>(b) Radioactive decay is <span class="kw">random in nature</span> <span class="mark-tag">[1A]</span>'
+      },
+      {
+        lv: 2, topicZh: '標準：伽瑪射線半值層衰減', topicEn: 'Standard: Gamma Half-Value Thickness',
+        qZh: '某單能 $\\gamma$ 射線束穿過鉛板時，每 $1.2\\text{ cm}$ 厚的鉛板可使其強度減半。若入射強度為 $I_0$，求穿過 $3.6\\text{ cm}$ 鉛板後的透射強度；若要將強度減弱至低於 $1\\%$，至少需要多少片 $1.2\\text{ cm}$ 鉛板？',
+        qEn: 'Each $1.2\\text{ cm}$ lead sheet halves the intensity of a $\\gamma$-ray beam. Find the transmitted intensity after $3.6\\text{ cm}$ of lead, and the minimum number of $1.2\\text{ cm}$ sheets needed to reduce intensity below $1\\%$.',
+        hintZh: '提示：$3.6\\text{ cm}$ 等於 $3$ 個半值層；測試 $(1/2)^n < 0.01$ 的最小整數 $n$。',
+        hintEn: 'Hint: $3.6\\text{ cm} = 3$ half-value layers; find smallest integer $n$ such that $(1/2)^n < 0.01$.',
+        msZh: '(1) $3.6\\text{ cm} = 3$ 個半值層 $\\implies I = I_0 \\left(\\frac{1}{2}\\right)^3 = \\mathbf{0.125\\,I_0}$ ($12.5\\%$) <span class="mark-tag">[1M+1A]</span><br/>(2) 因 $(0.5)^6 = 1.56\\%$ 而 $(0.5)^7 = 0.78\\% < 1\\%$，故至少需要 $\\mathbf{7\\text{ 片}}$ 鉛板 <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(1) $3.6\\text{ cm} = 3$ HVLs $\\implies I = \\mathbf{0.125\\,I_0}$ <span class="mark-tag">[1M+1A]</span><br/>(2) Since $(0.5)^7 = 0.78\\% < 1\\%$, minimum $\\mathbf{7\\text{ sheets}}$ are required <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        lv: 2, topicZh: '標準：衰變曲線與半衰期圖解法', topicEn: 'Standard: Decay Graph Analysis',
+        qZh: '下圖顯示某放射源的「量度計數率」隨時間變化的曲線。利用圖線求出：(a) 本底計數率；(b) 該放射源的半衰期。',
+        qEn: 'The graph below shows the measured count rate of a source against time. Determine: (a) the background count rate; (b) the half-life of the source.',
+        svg: `<svg viewBox="0 0 380 205" style="width:100%;max-width:420px;height:auto;" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ax-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs><line x1="55" y1="165" x2="55" y2="18" stroke="#0f172a" stroke-width="2" marker-end="url(#ax-arrow)"/><line x1="55" y1="165" x2="345" y2="165" stroke="#0f172a" stroke-width="2" marker-end="url(#ax-arrow)"/><line x1="55" y1="145" x2="330" y2="145" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="1.5"/><path d="M 55 35 C 88 68, 108 82, 125 90 C 155 104, 175 112, 195 117.5 C 235 128, 280 138, 325 142" fill="none" stroke="#0f766e" stroke-width="2.5"/><circle cx="55" cy="35" r="4" fill="#0f766e"/><circle cx="125" cy="90" r="4" fill="#0f766e"/><circle cx="195" cy="117.5" r="4" fill="#0f766e"/><text x="12" y="15" font-size="11" font-weight="bold" fill="#0f172a">Count rate / cpm</text><text x="24" y="39" font-size="11" fill="#0f172a">220</text><text x="24" y="94" font-size="11" fill="#0f172a">120</text><text x="28" y="149" font-size="11" font-weight="bold" fill="#dc2626">20 (bg)</text><text x="51" y="182" font-size="11" fill="#0f172a">0</text><text x="121" y="182" font-size="11" fill="#0f172a">4</text><text x="191" y="182" font-size="11" fill="#0f172a">8</text><text x="261" y="182" font-size="11" fill="#0f172a">12</text><text x="315" y="196" font-size="11" font-weight="bold" fill="#0f172a">t / min</text></svg>`,
+        hintZh: '提示：(a) 觀察曲線在長時間後趨向的水平漸近線；(b) $t=0$ 時總計數率為 $220$，減去本底得 $200$，尋找修正計數率降至 $100$（即總計數率 $120$）的時間！',
+        hintEn: 'Hint: (a) Read the horizontal asymptote; (b) Initial corrected rate $= 220 - 20 = 200$; find time when corrected rate $= 100$ (total $= 120$).',
+        msZh: '(a) 由水平漸近線得本底計數率 $= \\mathbf{20\\text{ cpm}}$ <span class="mark-tag">[1A]</span><br/>(b) 初始修正率 $= 220 - 20 = 200\\text{ cpm}$；減半至 $100\\text{ cpm}$ 時總讀數為 $120\\text{ cpm}$，對應時間 $t_{1/2} = \\mathbf{4.0\\text{ 分鐘}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) Asymptote gives background $= \\mathbf{20\\text{ cpm}}$ <span class="mark-tag">[1A]</span><br/>(b) Initial corrected $= 200\\text{ cpm}$; drops to $100\\text{ cpm}$ (total $120\\text{ cpm}$) at $t_{1/2} = \\mathbf{4.0\\text{ min}}$ <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        lv: 2, topicZh: '標準：質能等效與質量虧損', topicEn: 'Standard: Mass Defect & Energy Release',
+        qZh: '在某核裂變反應中，反應前總質量為 $236.0526\\text{ u}$，反應後總質量為 $235.8670\\text{ u}$。計算單次裂變釋放的能量（分別以 $\\text{MeV}$ 及 $\\text{J}$ 表示）。',
+        qEn: 'In a fission reaction, total initial mass is $236.0526\\text{ u}$ and final mass is $235.8670\\text{ u}$. Calculate the energy released in $\\text{MeV}$ and in $\\text{J}$.',
+        hintZh: '提示：$\\Delta m = m_i - m_f$；$1\\text{ u} \\equiv 931.5\\text{ MeV}$；$1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$。',
+        hintEn: 'Hint: $\\Delta m = m_i - m_f$; $1\\text{ u} \\equiv 931.5\\text{ MeV}$; $1\\text{ MeV} = 1.60 \\times 10^{-13}\\text{ J}$.',
+        msZh: '$\\Delta m = 236.0526 - 235.8670 = 0.1856\\text{ u}$ <span class="mark-tag">[1M]</span><br/>$\\Delta E = 0.1856 \\times 931.5 = \\mathbf{172.9\\text{ MeV}}$ <span class="mark-tag">[1A]</span><br/>$\\Delta E = 172.9 \\times 1.60 \\times 10^{-13} = \\mathbf{2.77 \\times 10^{-11}\\text{ J}}$ <span class="mark-tag">[1A]</span>',
+        msEn: '$\\Delta m = 0.1856\\text{ u}$ <span class="mark-tag">[1M]</span> $\\implies \\Delta E = \\mathbf{172.9\\text{ MeV}} = \\mathbf{2.77 \\times 10^{-11}\\text{ J}}$ <span class="mark-tag">[1A+1A]</span>'
+      },
+      {
+        lv: 2, topicZh: '標準：輻射防護三原則 (ALARA)', topicEn: 'Standard: Radiation Protection Principles',
+        qZh: '學校物理實驗室使用密封放射源進行示範實驗時，教師須遵守嚴格安全守則。說明以下三項措施如何減低教師所受的輻射劑量：(a) 使用長柄鉗夾取放射源；(b) 實驗後立即放回鉛襯儲存盒；(c) 切勿將放射源指向自己或學生。',
+        qEn: 'Explain how each safety precaution reduces radiation dose in a school lab: (a) using long forceps; (b) storing in a lead-lined box immediately after use; (c) never pointing the source at people.',
+        hintZh: '提示：緊扣「距離（平方反比定律）」、「屏蔽吸收」及「限制方向與照射時間」。',
+        hintEn: 'Hint: Focus on distance (inverse-square law), shielding absorption, and directional/time minimization.',
+        msZh: '(a) <span class="kw">增加與放射源的距離</span>，因輻射強度隨距離平方反比急劇下降（且避免直接接觸污染）<span class="mark-tag">[1A]</span><br/>(b) <span class="kw">鉛能有效吸收電離輻射（尤其 $\\gamma$ 射線）</span>並縮短暴露時間 <span class="mark-tag">[1A]</span><br/>(c) 減少射線束直接照射人體器官的機會 <span class="mark-tag">[1A]</span>',
+        msEn: '(a) <span class="kw">Increases distance</span> from the source (intensity drops by inverse-square law) <span class="mark-tag">[1A]</span><br/>(b) <span class="kw">Lead absorbs radiation</span> and minimizes exposure time <span class="mark-tag">[1A]</span><br/>(c) Prevents direct beam exposure to body tissues <span class="mark-tag">[1A]</span>'
+      },
+      {
+        lv: 3, topicZh: '進階：同位素混合樣本活度比', topicEn: 'Challenge: Mixed Radioisotope Activity Ratio',
+        qZh: '某樣本在 $t = 0$ 時含有等數目的兩種放射性同位素 $P$（半衰期 $2.0\\text{ 小時}$）及 $Q$（半衰期 $6.0\\text{ 小時}$）。求：(a) $t = 0$ 時兩者的活度比 $A_P : A_Q$；(b) $t = 6.0\\text{ 小時}$ 時兩者的活度比 $A_P\' : A_Q\'$。',
+        qEn: 'A sample initially contains equal numbers of nuclei of isotopes $P$ ($t_{1/2} = 2.0\\text{ h}$) and $Q$ ($t_{1/2} = 6.0\\text{ h}$). Find the activity ratio $A_P : A_Q$ at (a) $t = 0$ and (b) $t = 6.0\\text{ h}$.',
+        hintZh: '提示：由 $A = \\lambda N = \\frac{\\ln 2}{t_{1/2}} N$，當 $N$ 相同時，活度與半衰期成反比！',
+        hintEn: 'Hint: Since $A = \\frac{\\ln 2}{t_{1/2}} N$, for equal $N$, activity is inversely proportional to $t_{1/2}$.',
+        msZh: '(a) 因 $N_{P0} = N_{Q0}$ 且 $A = \\frac{\\ln 2}{t_{1/2}} N$，$\\frac{A_{P0}}{A_{Q0}} = \\frac{t_{1/2,Q}}{t_{1/2,P}} = \\frac{6.0}{2.0} = \\mathbf{3 : 1}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $6.0\\text{ 小時}$ 為 $P$ 的 $3$ 個半衰期及 $Q$ 的 $1$ 個半衰期：$\\frac{A_P\'}{A_Q\'} = \\frac{3 \\times (1/2)^3}{1 \\times (1/2)^1} = \\frac{3/8}{1/2} = \\mathbf{3 : 4}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) $A_{P0}/A_{Q0} = t_{1/2,Q}/t_{1/2,P} = 6.0/2.0 = \\mathbf{3 : 1}$ <span class="mark-tag">[1M+1A]</span><br/>(b) After $6.0\\text{ h}$ ($3\\,t_{1/2}$ for $P$, $1\\,t_{1/2}$ for $Q$): $\\frac{3(1/8)}{1(1/2)} = \\mathbf{3 : 4}$ <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        lv: 3, topicZh: '進階：岩石鈾-鉛比值地質斷代', topicEn: 'Challenge: Geological U-238 / Pb-206 Dating',
+        qZh: '一塊古老火成岩形成時只含鈾-238 ($t_{1/2} = 4.5 \\times 10^9\\text{ 年}$) 而不含鉛-206。現今化驗測得岩石中鈾-238 與鉛-206 的原子數目比為 $3 : 1$。計算該岩石的年齡。',
+        qEn: 'An igneous rock contained U-238 ($t_{1/2} = 4.5 \\times 10^9\\text{ yr}$) and no Pb-206 when formed. Today the atomic ratio of U-238 to Pb-206 is $3 : 1$. Calculate the age of the rock.',
+        hintZh: '提示：每 $1$ 個鉛-206 原子是由 $1$ 個已衰變的鈾-238 原子轉化而成的，故初始鈾-238 總數 $N_0 = 3 + 1 = 4$ 份！',
+        hintEn: 'Hint: Every Pb-206 atom came from one decayed U-238 atom, so initial U-238 was $N_0 = 3 + 1 = 4$ parts!',
+        msZh: '剩餘比例 $\\frac{N}{N_0} = \\frac{3}{3 + 1} = \\frac{3}{4} = 0.75$ <span class="mark-tag">[1M]</span><br/>由 $0.75 = \\left(\\frac{1}{2}\\right)^{\\frac{t}{4.5 \\times 10^9}} \\implies t = 4.5 \\times 10^9 \\times \\frac{\\ln(0.75)}{\\ln(0.5)} = \\mathbf{1.87 \\times 10^9\\text{ 年}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: 'Remaining fraction $N/N_0 = 3/(3+1) = 0.75$ <span class="mark-tag">[1M]</span><br/>$t = 4.5 \\times 10^9 \\times \\frac{\\ln(0.75)}{\\ln(0.5)} = \\mathbf{1.87 \\times 10^9\\text{ years}}$ <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        lv: 3, topicZh: '進階：醫學示蹤劑劑量與運輸時間', topicEn: 'Challenge: Medical Tracer Transport & Decay',
+        qZh: '醫院向核反應堆中心訂購碘-131 ($t_{1/2} = 8.0\\text{ 天}$) 治療甲狀腺疾病。病人注射時所需的活度為 $4.0 \\times 10^8\\text{ Bq}$。若運送及準備需時 $32\\text{ 小時}$，製造商出廠時樣本的最小活度應為多少？',
+        qEn: 'A hospital orders Iodine-131 ($t_{1/2} = 8.0\\text{ days}$). The activity required upon injection is $4.0 \\times 10^8\\text{ Bq}$. If transport takes $32\\text{ hours}$, what must be the minimum activity upon dispatch?',
+        hintZh: '提示：統一時間單位（$8.0\\text{ 天} = 192\\text{ 小時}$），由 $A = A_0 (1/2)^{t/t_{1/2}}$ 反推 $A_0$。',
+        hintEn: 'Hint: Convert $8.0\\text{ days} = 192\\text{ hours}$, and solve for $A_0$ in $A = A_0 (1/2)^{t/t_{1/2}}$.',
+        msZh: '$t_{1/2} = 8.0 \\times 24 = 192\\text{ 小時}$ <span class="mark-tag">[1M]</span><br/>$4.0 \\times 10^8 = A_0 \\left(\\frac{1}{2}\\right)^{\\frac{32}{192}} = A_0 (0.5)^{1/6} \\implies A_0 = \\frac{4.0 \\times 10^8}{0.8909} = \\mathbf{4.49 \\times 10^8\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '$t_{1/2} = 192\\text{ h}$ <span class="mark-tag">[1M]</span> $\\implies A_0 = 4.0 \\times 10^8 / (0.5)^{32/192} = \\mathbf{4.49 \\times 10^8\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span>'
+      }
+    ];
+
+    let gradedFilter = 'all';
+    function filterGraded(lv, btn) {
+      gradedFilter = lv;
+      btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      renderGraded();
+    }
+    function renderGraded() {
+      const box = document.getElementById('gradedContainer');
+      const list = gradedExercises.filter(g => gradedFilter === 'all' || g.lv === gradedFilter);
+      box.innerHTML = list.map((g, i) => `
+        <div class="q-card" id="gr-card-${i}">
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge b-lv${g.lv}">Level ${g.lv}</span>
+              <strong><span class="zh">練習 ${i + 1}：${g.topicZh}</span><span class="en">Ex ${i + 1}: ${g.topicEn}</span></strong>
+            </div>
+            <button class="btn btn-sm" onclick="toggleCardLang('gr-card-${i}')">中 / Eng</button>
+          </div>
+          <p><span class="zh">${g.qZh}</span><span class="en">${g.qEn}</span></p>
+          ${g.svg ? `<div class="svg-box">${g.svg}</div>` : ''}
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="toggleDrawer('gr-h-${i}')">💡 <span class="zh">解題提示</span><span class="en">Hint</span></button>
+            <button class="btn btn-sm btn-primary" onclick="toggleDrawer('gr-ms-${i}')">📋 <span class="zh">評分標準</span><span class="en">Marking Scheme</span></button>
+          </div>
+          <div class="drawer" id="gr-h-${i}"><span class="zh">${g.hintZh}</span><span class="en">${g.hintEn}</span></div>
+          <div class="drawer" id="gr-ms-${i}"><span class="zh">${g.msZh}</span><span class="en">${g.msEn}</span></div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. PART 5: ALL 2012–2026 HKDSE STRUCTURED QUESTIONS (25 QUESTIONS)
+    // =========================================================================
+    const ppStructured = [
+      {
+        year: 'HKDSE 2012 Paper 1B Q11', cat: 'decay', marks: 7,
+        qZh: '放射性同位素碘-131 ($^{131}_{53}\\text{I}$) 進行 $\\beta^-$ 衰變成為氙 (Xe)，半衰期為 $8.0\\text{ 天}$。(a) 寫出該衰變的核方程。(2 分) (b) 醫院收到一份活度為 $6.0 \\times 10^7\\text{ Bq}$ 的碘-131 樣本。求 $24\\text{ 天}$ 後該樣本的活度。(2 分) (c) 解釋為何碘-131 適合用於治療甲狀腺癌，但必須在醫院隔離病房內進行。(3 分)',
+        qEn: 'Iodine-131 ($^{131}_{53}\\text{I}$) undergoes $\\beta^-$-decay into Xenon (Xe) with a half-life of $8.0\\text{ days}$. (a) Write the nuclear equation. (2 marks) (b) A hospital receives a sample of activity $6.0 \\times 10^7\\text{ Bq}$. Find its activity after $24\\text{ days}$. (2 marks) (c) Explain why I-131 is suitable for thyroid cancer therapy yet requires patient isolation. (3 marks)',
+        focusZh: '考點與得分分析：核方程下標原子序數加 1（53 → 54）佔 1A；24 天 = 3 個半衰期佔 1M；醫學應用須同時提及「電離破壞癌細胞」及「輻射防護隔離」。',
+        focusEn: 'Exam Focus: Z increases from 53 to 54 (1A); 24 days = 3 half-lives (1M); medical justification must address both tumour destruction and isolation safety.',
+        msZh: '(a) $^{131}_{53}\\text{I} \\to {}^{131}_{54}\\text{Xe} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $24\\text{ 天} = 3\\,t_{1/2} \\implies A = 6.0 \\times 10^7 \\times \\left(\\frac{1}{2}\\right)^3 = \\mathbf{7.5 \\times 10^6\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) 甲狀腺會集中吸收碘，碘-131 放出的 <span class="kw">$\\beta$ 粒子電離能力較強且射程短，可集中殺死癌細胞</span>而不傷及遠處器官 <span class="mark-tag">[2A]</span>；但病人體內同時放出 <span class="kw">$\\gamma$ 射線（或排泄物具放射性）</span>，需隔離以免他人受輻射照射 <span class="mark-tag">[1A]</span>。',
+        msEn: '(a) $^{131}_{53}\\text{I} \\to {}^{131}_{54}\\text{Xe} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $A = 6.0 \\times 10^7 \\times (1/2)^3 = \\mathbf{7.5 \\times 10^6\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) Thyroid concentrates iodine; short-range <span class="kw">$\\beta$ particles ionize and destroy cancer cells locally</span> <span class="mark-tag">[2A]</span>, while accompanying <span class="kw">$\\gamma$ rays / bodily fluids</span> pose radiation hazards to others <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2013 Paper 1B Q10', cat: 'radiation', marks: 6,
+        qZh: '學生利用蓋革-米勒計數器研究某放射源的輻射性質，把不同阻擋物置於源與計數器之間（距離固定為 $4\\text{ cm}$），測得每分鐘計數如下：無阻擋物：$842$；一張紙：$315$；$5\\text{ mm}$ 鋁板：$312$；$2\\text{ cm}$ 鉛板：$168$；移走放射源：$28$。(a) 說明該放射源放出的輻射種類並加以解釋。(4 分) (b) 若把放射源移至距離計數器 $10\\text{ cm}$ 處（無阻擋物），解釋讀數會如何變化。(2 分)',
+        qEn: 'A student places absorbers between a source and a GM tube at $4\\text{ cm}$ distance, recording counts per minute: none = $842$; paper = $315$; $5\\text{ mm}$ Al = $312$; $2\\text{ cm}$ Pb = $168$; source removed = $28$. (a) Identify and explain the radiations emitted. (4 marks) (b) Explain how the reading changes if the source is moved to $10\\text{ cm}$ away (no absorber). (2 marks)',
+        focusZh: '考點與得分分析：注意「一張紙後讀數已跌至 315，加 5 mm 鋁板後維持 312（幾乎無變）」，這是「有 α、無 β、有 γ」的經典 HKDSE 題型！',
+        focusEn: 'Exam Focus: Paper drops count from 842 to 315, while 5 mm Al keeps it at 312 (no further drop) $\\to$ classic HKDSE pattern for "$\\alpha$ and $\\gamma$ present, NO $\\beta$".',
+        msZh: '(a) 1. <span class="kw">含有 $\\alpha$ 輻射</span>：加入一張紙後計數率由 $842$ 急降至 $315\\text{ cpm}$ <span class="mark-tag">[1A]</span>。<br/>2. <span class="kw">不含 $\\beta$ 輻射</span>：再以 $5\\text{ mm}$ 鋁板取代紙張，讀數（$312\\text{ cpm}$）沒有顯著下降 <span class="mark-tag">[1A]</span>。<br/>3. <span class="kw">含有 $\\gamma$ 輻射</span>：穿過鋁板後讀數仍遠高於本底（$28\\text{ cpm}$），且被 $2\\text{ cm}$ 鉛板削弱至 $168\\text{ cpm}$ <span class="mark-tag">[2A]</span>。<br/>(b) 距離增至 $10\\text{ cm}$ 超過 $\\alpha$ 粒子在空氣中的射程（約 $3\\text{–}5\\text{ cm}$），<span class="kw">$\\alpha$ 粒子無法到達計數器</span>，且 $\\gamma$ 強度隨距離增加而減弱，讀數將<span class="kw">大幅下降至低於 $315\\text{ cpm}$</span> <span class="mark-tag">[2A]</span>。',
+        msEn: '(a) <span class="kw">$\\alpha$ present</span>: paper drops count from $842$ to $315$ <span class="mark-tag">[1A]</span>; <span class="kw">no $\\beta$</span>: $5\\text{ mm}$ Al causes no significant change ($312$) <span class="mark-tag">[1A]</span>; <span class="kw">$\\gamma$ present</span>: count remains well above background ($28$) and is reduced by $2\\text{ cm}$ Pb <span class="mark-tag">[2A]</span>.<br/>(b) $10\\text{ cm}$ exceeds the <span class="kw">range of $\\alpha$ in air ($\\approx 3\\text{–}5\\text{ cm}$)</span> and $\\gamma$ weakens with distance, so count drops below $315\\text{ cpm}$ <span class="mark-tag">[2A]</span>.'
+      },
+      {
+        year: 'HKDSE 2014 Paper 1B Q10', cat: 'nuclear', marks: 6,
+        qZh: '太陽內部透過質子-質子鏈核聚變產生能量，淨反應可寫為：$4\\,{}^1_1\\text{H} \\to {}^4_2\\text{He} + 2\\,{}^0_{+1}\\text{e} + 2\\nu$。已知質量：$^1_1\\text{H} = 1.00728\\text{ u}$，$^4_2\\text{He} = 4.00151\\text{ u}$，正電子 $^0_{+1}\\text{e} = 0.00055\\text{ u}$（中微子 $\\nu$ 質量可忽略）。(a) 計算單次淨聚變反應釋放的能量（以 $\\text{MeV}$ 表示）。(3 分) (b) 解釋為何地球上實現受控核聚變發電遠比核裂變困難。(3 分)',
+        qEn: 'Solar fusion converts hydrogen into helium: $4\\,{}^1_1\\text{H} \\to {}^4_2\\text{He} + 2\\,{}^0_{+1}\\text{e} + 2\\nu$. Given $m(^1_1\\text{H}) = 1.00728\\text{ u}$, $m(^4_2\\text{He}) = 4.00151\\text{ u}$, $m(e^+) = 0.00055\\text{ u}$. (a) Find energy released per net reaction in $\\text{MeV}$. (3 marks) (b) Explain why controlled fusion on Earth is much harder than fission. (3 marks)',
+        focusZh: '考點與得分分析：計算質量虧損時切勿遺漏 2 個正電子（$2 \\times 0.00055\\text{ u}$）；文字題必須寫出「克服帶正電原子核之間的靜電斥力」。',
+        focusEn: 'Exam Focus: Include $2 \\times 0.00055\\text{ u}$ for positrons in $\\Delta m$; mention overcoming electrostatic repulsion between positively charged nuclei.',
+        msZh: '(a) $\\Delta m = 4(1.00728) - [4.00151 + 2(0.00055)] = 4.02912 - 4.00261 = 0.02651\\text{ u}$ <span class="mark-tag">[2M]</span><br/>$\\Delta E = 0.02651 \\times 931.5 = \\mathbf{24.69\\text{ MeV}}$ <span class="mark-tag">[1A]</span><br/>(b) 輕原子核均帶正電，必須在<span class="kw">極高溫度（$>10^8\\text{ K}$）</span>下才能具備足夠動能<span class="kw">克服靜電排斥力</span> <span class="mark-tag">[2A]</span>；且在如此高溫下燃料呈電漿態，無法用一般固體容器盛載（需強磁場約束）<span class="mark-tag">[1A]</span>。',
+        msEn: '(a) $\\Delta m = 4(1.00728) - [4.00151 + 2(0.00055)] = 0.02651\\text{ u}$ <span class="mark-tag">[2M]</span> $\\implies \\Delta E = \\mathbf{24.69\\text{ MeV}}$ <span class="mark-tag">[1A]</span><br/>(b) <span class="kw">Extremely high temperatures ($>10^8\\text{ K}$)</span> are needed for positively charged nuclei to <span class="kw">overcome electrostatic repulsion</span> <span class="mark-tag">[2A]</span>, and plasma cannot be contained by solid walls <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2015 Paper 1B Q10', cat: 'decay', marks: 7,
+        qZh: '鎝-99m ($^{99m}_{43}\\text{Tc}$) 是醫學最常用的 $\\gamma$ 射線示蹤劑，半衰期為 $6.0\\text{ 小時}$。(a) 寫出 $^{99m}_{43}\\text{Tc}$ 衰變為基態 $^{99}_{43}\\text{Tc}$ 的核方程。(1 分) (b) 某病人於上午 8:00 注射活度為 $4.0 \\times 10^8\\text{ Bq}$ 的 $^{99m}\\text{Tc}$。求同日下午 8:00 病人體內該示蹤劑的剩餘活度（假設沒有經尿液排出）。(2 分) (c) 實際上部分 $^{99m}\\text{Tc}$ 會經腎臟隨尿液排出，生理半衰期為 $3.0\\text{ 小時}$。求下午 8:00 體內的實際剩餘活度。(4 分)',
+        qEn: 'Technetium-99m ($^{99m}_{43}\\text{Tc}$) is a medical $\\gamma$-tracer with physical $t_{1/2} = 6.0\\text{ h}$. (a) Write the decay equation to ground-state $^{99}_{43}\\text{Tc}$. (1 mark) (b) A patient is injected with $4.0 \\times 10^8\\text{ Bq}$ at 8:00 am. Find the remaining activity at 8:00 pm assuming no biological excretion. (2 marks) (c) Including biological excretion ($t_{\\text{bio}} = 3.0\\text{ h}$), find the actual remaining activity at 8:00 pm. (4 marks)',
+        focusZh: '考點與得分分析：物理衰變與生物排泄同時獨立減少體內原子核數目，兩者的衰減因子相乘：$(1/2)^{t/t_{\\text{phys}}} \\times (1/2)^{t/t_{\\text{bio}}}$！',
+        focusEn: 'Exam Focus: Physical decay and biological excretion act independently, so remaining fraction is $(1/2)^{t/t_{\\text{phys}}} \\times (1/2)^{t/t_{\\text{bio}}}$.',
+        msZh: '(a) $^{99m}_{43}\\text{Tc} \\to {}^{99}_{43}\\text{Tc} + \\gamma$ <span class="mark-tag">[1A]</span><br/>(b) 經歷時間 $t = 12\\text{ 小時} = 2\\,t_{1/2} \\implies A = 4.0 \\times 10^8 \\times \\left(\\frac{1}{2}\\right)^2 = \\mathbf{1.0 \\times 10^8\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) 生物排泄經歷 $12 / 3.0 = 4$ 個生理半衰期，剩餘原子核數目再減為 $(1/2)^4 = 1/16$ <span class="mark-tag">[2M]</span>；實際活度 $= 1.0 \\times 10^8 \\times \\frac{1}{16} = \\mathbf{6.25 \\times 10^6\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) $^{99m}_{43}\\text{Tc} \\to {}^{99}_{43}\\text{Tc} + \\gamma$ <span class="mark-tag">[1A]</span><br/>(b) $t = 12\\text{ h} = 2\\,t_{1/2} \\implies A = 4.0 \\times 10^8 \\times (1/2)^2 = \\mathbf{1.0 \\times 10^8\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) Biological excretion gives another $(1/2)^{12/3} = 1/16$ <span class="mark-tag">[2M]</span> $\\implies A_{\\text{actual}} = 1.0 \\times 10^8 / 16 = \\mathbf{6.25 \\times 10^6\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2016 Paper 1B Q10', cat: 'nuclear', marks: 6,
+        qZh: '核反應堆中，鈾-235 吸收一個慢中子發生以下裂變：$^{235}_{92}\\text{U} + {}^1_0\\text{n} \\to {}^{144}_{56}\\text{Ba} + {}^{89}_{36}\\text{Kr} + x\\,{}^1_0\\text{n}$。(a) 求 $x$ 的值。(1 分) (b) 解釋為何反應堆內需要加入「減速劑 (moderator)」。(2 分) (c) 若反應堆在 $1.0\\text{ 秒}$ 內發生 $3.0 \\times 10^{19}$ 次裂變，而每次裂變的質量虧損為 $0.186\\text{ u}$，求反應堆輸出的熱功率。(3 分)',
+        qEn: 'In a reactor: $^{235}_{92}\\text{U} + {}^1_0\\text{n} \\to {}^{144}_{56}\\text{Ba} + {}^{89}_{36}\\text{Kr} + x\\,{}^1_0\\text{n}$. (a) Find $x$. (1 mark) (b) Explain why a moderator is needed. (2 marks) (c) If $3.0 \\times 10^{19}$ fissions occur per second with $\\Delta m = 0.186\\text{ u}$ per fission, find the thermal power output. (3 marks)',
+        focusZh: '考點與得分分析：減速劑的作用必須寫明「減慢快中子成為熱中子，以提高被鈾-235 俘獲引發進一步裂變的概率」。',
+        focusEn: 'Exam Focus: Moderator slows fast neutrons into thermal neutrons so they are readily captured by U-235 to sustain the chain reaction.',
+        msZh: '(a) 質量數守恆：$235 + 1 = 144 + 89 + x \\implies x = \\mathbf{3}$ <span class="mark-tag">[1A]</span><br/>(b) 減速劑透過與中子碰撞，<span class="kw">減慢裂變產生的快中子（成為熱中子）</span> <span class="mark-tag">[1A]</span>，使它們<span class="kw">更容易被鈾-235 原子核吸收</span>以維持鏈式反應 <span class="mark-tag">[1A]</span>。<br/>(c) 每次能量 $= 0.186 \\times 931.5 \\times 1.60 \\times 10^{-13} = 2.772 \\times 10^{-11}\\text{ J}$ <span class="mark-tag">[1M]</span>；熱功率 $P = (3.0 \\times 10^{19})(2.772 \\times 10^{-11}) = \\mathbf{8.32 \\times 10^8\\text{ W}}$ ($832\\text{ MW}$) <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) $236 = 233 + x \\implies x = \\mathbf{3}$ <span class="mark-tag">[1A]</span><br/>(b) It <span class="kw">slows down fast fission neutrons</span> <span class="mark-tag">[1A]</span> so they are <span class="kw">more readily captured by U-235</span> to sustain the chain reaction <span class="mark-tag">[1A]</span>.<br/>(c) $P = 3.0 \\times 10^{19} \\times (0.186 \\times 931.5 \\times 1.60 \\times 10^{-13}) = \\mathbf{8.32 \\times 10^8\\text{ W}}$ <span class="mark-tag">[2M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2017 Paper 1B Q10', cat: 'decay', marks: 6,
+        qZh: '考古學家在一處遺址發現一塊古木炭，測得其碳-14 的修正比活度為每分鐘每克 $2.50\\text{ 次}$。已知現代同類木材的碳-14 修正比活度為每分鐘每克 $15.0\\text{ 次}$，碳-14 半衰期為 $5730\\text{ 年}$。(a) 計算碳-14 的衰變常數 $\\lambda$（以 $\\text{年}^{-1}$ 表示）。(2 分) (b) 推算該古木炭的年齡。(3 分) (c) 指出碳-14 斷代法的一個主要假設。(1 分)',
+        qEn: 'Ancient charcoal shows a corrected C-14 specific activity of $2.50\\text{ min}^{-1}\\text{ g}^{-1}$, while modern wood gives $15.0\\text{ min}^{-1}\\text{ g}^{-1}$. Given $t_{1/2} = 5730\\text{ yr}$: (a) Find $\\lambda$ in $\\text{yr}^{-1}$. (2 marks) (b) Estimate the age of the charcoal. (3 marks) (c) State one key assumption of radiocarbon dating. (1 mark)',
+        focusZh: '考點與得分分析：(c) 假設過去數萬年大氣中碳-14 與碳-12 的比例維持不變。',
+        focusEn: 'Exam Focus: (c) Assumes the atmospheric ratio of C-14 to C-12 has remained constant over thousands of years.',
+        msZh: '(a) $\\lambda = \\frac{\\ln 2}{5730} = \\mathbf{1.21 \\times 10^{-4}\\text{ 年}^{-1}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 由 $A = A_0 e^{-\\lambda t} \\implies 2.50 = 15.0\\,e^{-1.21 \\times 10^{-4} t}$ <span class="mark-tag">[1M]</span> $\\implies t = \\frac{\\ln(6)}{1.21 \\times 10^{-4}} = \\mathbf{1.48 \\times 10^4\\text{ 年}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) 假設<span class="kw">地球大氣層中的碳-14 比例（或宇宙射線強度）在過去數萬年保持恆定</span> <span class="mark-tag">[1A]</span>。',
+        msEn: '(a) $\\lambda = \\ln 2 / 5730 = \\mathbf{1.21 \\times 10^{-4}\\text{ yr}^{-1}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $2.50 = 15.0\\,e^{-\\lambda t} \\implies t = \\mathbf{1.48 \\times 10^4\\text{ yr}}$ <span class="mark-tag">[2M+1A]</span><br/>(c) Assumes <span class="kw">atmospheric C-14 concentration has remained constant</span> <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2018 Paper 1B Q10', cat: 'radiation', marks: 6,
+        qZh: '工廠利用放射源及蓋革-米勒計數器連續監測生產線上的金屬薄片（厚度約 $1.5\\text{ mm}$）。(a) 解釋為何應選用 $\\beta^-$ 放射源而非 $\\alpha$ 或 $\\gamma$ 放射源。(3 分) (b) 解釋為何該放射源應具備較長的半衰期。(2 分) (c) 當金屬薄片突然變厚時，探測器讀數及控制系統會如何反應？(1 分)',
+        qEn: 'A factory uses a radioactive source and GM tube to monitor $1.5\\text{ mm}$ metal sheets. (a) Explain why a $\\beta^-$ source is chosen over $\\alpha$ or $\\gamma$. (3 marks) (b) Why should the source have a long half-life? (2 marks) (c) How do the detector reading and rollers respond if the sheet becomes thicker? (1 mark)',
+        focusZh: '考點與得分分析：三種輻射對 $1.5\\text{ mm}$ 金屬片的穿透差異必須逐一交代（$\\alpha$ 全擋、$\\gamma$ 全過、$\\beta$ 部分吸收）。',
+        focusEn: 'Exam Focus: Explicitly contrast all three ($\\alpha$ stopped, $\\gamma$ passes unattenuated, $\\beta$ partially absorbed).',
+        msZh: '(a) <span class="kw">$\\alpha$ 粒子會被金屬片完全阻擋</span>（讀數永遠只剩本底）；<span class="kw">$\\gamma$ 射線幾乎完全穿透</span>（讀數對微小厚度變化不敏感）；唯有 <span class="kw">$\\beta^-$ 粒子會部分被吸收</span>，使計數率隨厚度變化顯著改變 <span class="mark-tag">[3A]</span>。<br/>(b) 長半衰期確保放射源的<span class="kw">活度在長時間內保持穩定</span>，無需頻繁更換或重新校準儀器 <span class="mark-tag">[2A]</span>。<br/>(c) 探測器<span class="kw">計數率下降</span>，控制系統增加滾輪壓力把金屬片壓薄 <span class="mark-tag">[1A]</span>。',
+        msEn: '(a) <span class="kw">$\\alpha$ is completely stopped</span>; <span class="kw">$\\gamma$ penetrates almost completely</span> (insensitive); <span class="kw">$\\beta^-$ is partially absorbed</span>, making count rate sensitive to thickness <span class="mark-tag">[3A]</span>.<br/>(b) <span class="kw">Activity stays nearly constant</span> over years, avoiding frequent replacement/recalibration <span class="mark-tag">[2A]</span>.<br/>(c) <span class="kw">Count rate drops</span>; rollers press harder <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2019 Paper 1B Q10', cat: 'nuclear', marks: 6,
+        qZh: '核聚變反應 $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$ 每次釋放 $17.6\\text{ MeV}$ 能量。(a) 計算每公斤氘-氚混合燃料完全聚變所釋放的能量（以 $\\text{J}$ 表示，假設氘與氚摩爾數比為 $1:1$，總摩爾質量為 $5.0\\text{ g mol}^{-1}$）。(4 分) (b) 與核裂變發電相比，舉出核聚變的兩項優勢。(2 分)',
+        qEn: 'The fusion reaction $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$ releases $17.6\\text{ MeV}$. (a) Find the energy released per $\\text{kg}$ of a $1:1$ D–T fuel mixture (molar mass of $1\\text{ mol D} + 1\\text{ mol T} = 5.0\\text{ g}$). (4 marks) (b) State two advantages of fusion over fission. (2 marks)',
+        focusZh: '考點與得分分析：每 $5.0\\text{ g}$ 混合燃料含 $N_A$ 對氘-氚核，即 $1\\text{ kg}$ 含 $200\\,N_A$ 次聚變反應。',
+        focusEn: 'Exam Focus: $5.0\\text{ g}$ of D–T mixture yields $N_A$ reactions, so $1\\text{ kg}$ yields $200\\,N_A$ reactions.',
+        msZh: '(a) $1.0\\text{ kg}$ 燃料含反應對數：$N = \\frac{1000}{5.0} \\times 6.02 \\times 10^{23} = 1.204 \\times 10^{26}$ <span class="mark-tag">[2M]</span><br/>總能量：$E = (1.204 \\times 10^{26}) \\times (17.6 \\times 1.60 \\times 10^{-13}) = \\mathbf{3.39 \\times 10^{14}\\text{ J}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) (1) <span class="kw">每公斤燃料釋放能量更高</span>；(2) <span class="kw">不產生長半衰期高放射性核廢料</span>（或海水中氘儲量極豐富／無失控連鎖反應風險）<span class="mark-tag">[1A+1A]</span>。',
+        msEn: '(a) $N = \\frac{1000}{5.0} \\times 6.02 \\times 10^{23} = 1.204 \\times 10^{26}$ <span class="mark-tag">[2M]</span> $\\implies E = \\mathbf{3.39 \\times 10^{14}\\text{ J}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) <span class="kw">Higher energy per kg</span> and <span class="kw">no long-lived high-level radioactive waste</span> (abundant fuel) <span class="mark-tag">[1A+1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2020 Paper 1B Q10', cat: 'decay', marks: 6,
+        qZh: '某實驗室購入一份放射性樣本，於 $t = 0$ 時錄得總計數率為 $440\\text{ cpm}$，$t = 30\\text{ 分鐘}$ 時為 $240\\text{ cpm}$，$t = 60\\text{ 分鐘}$ 時為 $140\\text{ cpm}$。(a) 證明本底計數率為 $40\\text{ cpm}$。(3 分) (b) 求該樣本的半衰期。(2 分) (c) 預測 $t = 90\\text{ 分鐘}$ 時的總計數率。(1 分)',
+        qEn: 'A sample gives total count rates of $440\\text{ cpm}$ at $t = 0$, $240\\text{ cpm}$ at $t = 30\\text{ min}$, and $140\\text{ cpm}$ at $t = 60\\text{ min}$. (a) Show that the background count rate is $40\\text{ cpm}$. (3 marks) (b) Find the half-life. (2 marks) (c) Predict the total count rate at $t = 90\\text{ min}$. (1 mark)',
+        focusZh: '考點與得分分析：利用相隔相等時間間隔（$\\Delta t = 30\\text{ min}$）內修正計數率公比相等：$\\frac{240 - B}{440 - B} = \\frac{140 - B}{240 - B}$！',
+        focusEn: 'Exam Focus: Over equal intervals ($\\Delta t = 30\\text{ min}$), corrected rates have a constant ratio: $\\frac{240 - B}{440 - B} = \\frac{140 - B}{240 - B}$.',
+        msZh: '(a) 設本底為 $B$，因時間間隔均為 $30\\text{ 分鐘}$，修正計數率比例相等：$\\frac{240 - B}{440 - B} = \\frac{140 - B}{240 - B}$ <span class="mark-tag">[1M]</span><br/>$(240 - B)^2 = (440 - B)(140 - B) \\implies 57600 - 480B = 61600 - 580B \\implies 100B = 4000 \\implies B = \\mathbf{40\\text{ cpm}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 修正率由 $400$ 減半至 $200\\text{ cpm}$ 需時 $30\\text{ 分鐘}$，故 $t_{1/2} = \\mathbf{30\\text{ 分鐘}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) $t = 90\\text{ min}$ 時總讀數 $= 100 \\times \\frac{1}{2} + 40 = \\mathbf{90\\text{ cpm}}$ <span class="mark-tag">[1A]</span>',
+        msEn: '(a) $\\frac{240 - B}{440 - B} = \\frac{140 - B}{240 - B} \\implies 100B = 4000 \\implies B = \\mathbf{40\\text{ cpm}}$ <span class="mark-tag">[2M+1A]</span><br/>(b) Corrected rate halves ($400 \\to 200$) in $30\\text{ min} \\implies t_{1/2} = \\mathbf{30\\text{ min}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) $50 + 40 = \\mathbf{90\\text{ cpm}}$ <span class="mark-tag">[1A]</span>'
+      },
+      {
+        year: 'HKDSE 2021 Paper 1B Q10', cat: 'nuclear', marks: 6,
+        qZh: '鐳-226 ($^{226}_{88}\\text{Ra}$) 進行 $\\alpha$ 衰變生成氡-222 ($^{222}_{86}\\text{Rn}$)。(a) 寫出平衡核衰變方程。(2 分) (b) 已知原子質量：Ra-226 $= 226.0254\\text{ u}$，Rn-222 $= 222.0176\\text{ u}$，He-4 $= 4.0026\\text{ u}$。計算單次衰變釋放的能量（以 $\\text{MeV}$ 表示）。(3 分) (c) 解釋為何絕大部分釋放的能量轉化為 $\\alpha$ 粒子的動能而非氡核的動能。(1 分)',
+        qEn: 'Radium-226 ($^{226}_{88}\\text{Ra}$) undergoes $\\alpha$-decay into Radon-222 ($^{222}_{86}\\text{Rn}$). (a) Write the balanced nuclear equation. (2 marks) (b) Given atomic masses $226.0254\\text{ u}$, $222.0176\\text{ u}$, and $4.0026\\text{ u}$, find energy released in $\\text{MeV}$. (3 marks) (c) Explain why most energy goes to the $\\alpha$ particle’s kinetic energy. (1 mark)',
+        focusZh: '考點與得分分析：(c) 動量守恆 $m_\\alpha v_\\alpha = m_{\\text{Rn}} v_{\\text{Rn}}$，動能 $E_k = \\frac{p^2}{2m}$ 與質量成反比，故較輕的 $\\alpha$ 粒子分得絕大部分動能！',
+        focusEn: 'Exam Focus: By conservation of momentum ($p_\\alpha = p_{\\text{Rn}}$), $E_k = p^2/(2m)$ is inversely proportional to mass, so the much lighter $\\alpha$ takes ~98% of kinetic energy.',
+        msZh: '(a) $^{226}_{88}\\text{Ra} \\to {}^{222}_{86}\\text{Rn} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $\\Delta m = 226.0254 - (222.0176 + 4.0026) = 0.0052\\text{ u}$ <span class="mark-tag">[2M]</span>；$\\Delta E = 0.0052 \\times 931.5 = \\mathbf{4.84\\text{ MeV}}$ <span class="mark-tag">[1A]</span><br/>(c) 根據<span class="kw">動量守恆定律</span>，兩者動量大小相等，由 $E_k = \\frac{p^2}{2m}$ 可知<span class="kw">質量較小的 $\\alpha$ 粒子獲得較大動能</span> <span class="mark-tag">[1A]</span>。',
+        msEn: '(a) $^{226}_{88}\\text{Ra} \\to {}^{222}_{86}\\text{Rn} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $\\Delta m = 0.0052\\text{ u} \\implies \\Delta E = \\mathbf{4.84\\text{ MeV}}$ <span class="mark-tag">[2M+1A]</span><br/>(c) By <span class="kw">conservation of momentum</span> ($E_k = p^2/2m$), the <span class="kw">much lighter $\\alpha$ particle gets most kinetic energy</span> <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2022 Paper 1B Q10', cat: 'decay', marks: 6,
+        qZh: '醫院利用半衰期為 $15.0\\text{ 小時}$ 的純鈉-24 樣本進行水管測漏，初始活度為 $4.8 \\times 10^5\\text{ Bq}$。(a) 求 $45.0\\text{ 小時}$ 後的活度。(2 分) (b) 求活度降至 $3.0 \\times 10^4\\text{ Bq}$ 所需的時間。(2 分) (c) 舉出技術員處理該放射源時的兩項安全預防措施。(2 分)',
+        qEn: 'A pure Sodium-24 sample ($t_{1/2} = 15.0\\text{ h}$) has an initial activity of $4.8 \\times 10^5\\text{ Bq}$. (a) Find activity after $45.0\\text{ h}$. (2 marks) (b) Find time needed for activity to drop to $3.0 \\times 10^4\\text{ Bq}$. (2 marks) (c) State two safety precautions when handling the source. (2 marks)',
+        focusZh: '考點與得分分析：$3.0 \\times 10^4 / 4.8 \\times 10^5 = 1/16 = (1/2)^4$，快速心算即可得 4 個半衰期。',
+        focusEn: 'Exam Focus: $3.0 \\times 10^4 / 4.8 \\times 10^5 = 1/16 = (1/2)^4 \\to 4$ half-lives.',
+        msZh: '(a) $45.0\\text{ h} = 3\\,t_{1/2} \\implies A = 4.8 \\times 10^5 \\times \\left(\\frac{1}{2}\\right)^3 = \\mathbf{6.0 \\times 10^4\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $\\frac{3.0 \\times 10^4}{4.8 \\times 10^5} = \\frac{1}{16} = \\left(\\frac{1}{2}\\right)^4 \\implies t = 4 \\times 15.0 = \\mathbf{60.0\\text{ 小時}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) <span class="kw">使用長柄鉗操作以增加距離</span>；<span class="kw">存放在鉛襯容器內</span>（或縮短接觸時間／佩戴劑量計）<span class="mark-tag">[1A+1A]</span>。',
+        msEn: '(a) $A = 4.8 \\times 10^5 \\times (1/2)^3 = \\mathbf{6.0 \\times 10^4\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $1/16 = (1/2)^4 \\implies t = \\mathbf{60.0\\text{ h}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) <span class="kw">Use long tongs</span>; <span class="kw">store in lead-lined container</span> <span class="mark-tag">[1A+1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2023 Paper 1B Q10', cat: 'nuclear', marks: 7,
+        qZh: '在壓水式核反應堆 (PWR) 中，鈾-235 進行受控核裂變。(a) 解釋 (i) 控制棒及 (ii) 水減速劑在維持反應堆穩定運行中的作用。(4 分) (b) 與燃煤發電廠相比，討論核裂變發電的一項主要環境優勢及一項主要廢物處理挑戰。(3 分)',
+        qEn: 'In a pressurized water reactor (PWR), U-235 undergoes controlled fission. (a) Explain the roles of (i) control rods and (ii) water moderator. (4 marks) (b) Compare one environmental advantage and one waste challenge of nuclear power vs coal-fired power. (3 marks)',
+        focusZh: '考點與得分分析：控制棒「吸收中子」、減速劑「減慢快中子」，切勿將兩者功能混淆！',
+        focusEn: 'Exam Focus: Control rods ABSORB neutrons; moderator SLOWS fast neutrons—never confuse the two!',
+        msZh: '(a)(i) 控制棒（硼／鎘製成）<span class="kw">吸收多餘的中子</span>，透過升降調節參與鏈式反應的中子數目以保持功率穩定 <span class="mark-tag">[2A]</span>。<br/>(ii) 水減速劑透過與中子碰撞<span class="kw">減慢快中子（成為熱中子）</span>，提高被鈾-235 俘獲發生裂變的概率 <span class="mark-tag">[2A]</span>。<br/>(b) 優勢：<span class="kw">發電過程不排放二氧化碳等溫室氣體</span>（減少全球暖化／酸雨）<span class="mark-tag">[1.5A]</span>；挑戰：<span class="kw">高放射性核廢料半衰期極長，需安全深層地質封存</span> <span class="mark-tag">[1.5A]</span>。',
+        msEn: '(a)(i) Control rods <span class="kw">absorb excess neutrons</span> to keep power steady <span class="mark-tag">[2A]</span>. (ii) Moderator <span class="kw">slows fast neutrons</span> to increase U-235 fission probability <span class="mark-tag">[2A]</span>.<br/>(b) Advantage: <span class="kw">Zero greenhouse gas ($\\text{CO}_2$) emissions</span> <span class="mark-tag">[1.5A]</span>; Challenge: <span class="kw">Long-lived radioactive waste requires secure deep storage</span> <span class="mark-tag">[1.5A]</span>.'
+      },
+      {
+        year: 'HKDSE 2024 Paper 1B Q10', cat: 'decay', marks: 6,
+        qZh: '學生利用短半衰期同位素進行實驗，每隔 $2\\text{ 分鐘}$ 記錄總計數率：$t = 0\\text{ min}: 650\\text{ cpm}$；$t = 2\\text{ min}: 450\\text{ cpm}$；$t = 4\\text{ min}: 317\\text{ cpm}$；$t = 6\\text{ min}: 228\\text{ cpm}$。已知本底計數率為 $50\\text{ cpm}$。(a) 求各時間點的修正計數率。(2 分) (b) 測定該同位素的半衰期。(4 分)',
+        qEn: 'A student records total count rates every $2\\text{ min}$: $650, 450, 317, 228\\text{ cpm}$. Background rate $= 50\\text{ cpm}$. (a) Find corrected count rates. (2 marks) (b) Determine the half-life. (4 marks)',
+        focusZh: '考點與得分分析：利用 $C = C_0 e^{-\\lambda t}$ 求出 $\\lambda$，再代 $\\lambda = \\ln 2 / t_{1/2}$。',
+        focusEn: 'Exam Focus: Use $C = C_0 e^{-\\lambda t}$ to find $\\lambda$, then $t_{1/2} = \\ln 2 / \\lambda$.',
+        msZh: '(a) 減去 $50\\text{ cpm}$ 後修正計數率依次為：$\\mathbf{600, 400, 267, 178\\text{ cpm}}$ <span class="mark-tag">[2A]</span>。<br/>(b) 由 $400 = 600\\,e^{-2\\lambda} \\implies \\lambda = \\frac{\\ln(1.5)}{2} = 0.2027\\text{ min}^{-1}$ <span class="mark-tag">[2M]</span>；<br/>$t_{1/2} = \\frac{\\ln 2}{0.2027} = \\mathbf{3.42\\text{ 分鐘}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) Subtracting $50\\text{ cpm}$: $\\mathbf{600, 400, 267, 178\\text{ cpm}}$ <span class="mark-tag">[2A]</span>.<br/>(b) $400 = 600\\,e^{-2\\lambda} \\implies \\lambda = 0.2027\\text{ min}^{-1} \\implies t_{1/2} = \\mathbf{3.42\\text{ min}}$ <span class="mark-tag">[3M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2025 Paper 1B Q10', cat: 'radiation', marks: 6,
+        qZh: '電離式煙霧警報器內置微量密封鋂-241 ($^{241}_{95}\\text{Am}$，$\\alpha$ 放射源，半衰期 $432\\text{ 年}$)。(a) 寫出 $^{241}_{95}\\text{Am}$ 進行 $\\alpha$ 衰變生成錼 (Np) 的核方程。(2 分) (b) 解釋煙霧微粒進入電離室如何觸發警報，並說明為何裝在家居塑膠外殼內的鋂-241 對人體安全。(4 分)',
+        qEn: 'An ionizing smoke detector uses sealed Americium-241 ($^{241}_{95}\\text{Am}$, $\\alpha$-emitter, $t_{1/2} = 432\\text{ yr}$). (a) Write the $\\alpha$-decay equation into Neptunium (Np). (2 marks) (b) Explain how smoke triggers the alarm and why the device is safe inside a plastic casing. (4 marks)',
+        focusZh: '考點與得分分析：須寫出「$\\alpha$ 粒子電離空氣產生微弱電流；煙霧微粒吸收 $\\alpha$ 粒子並吸附離子使電流下降」。',
+        focusEn: 'Exam Focus: Mention $\\alpha$ ionizes air to maintain a small current; smoke absorbs $\\alpha$/ions, reducing current to trigger the alarm.',
+        msZh: '(a) $^{241}_{95}\\text{Am} \\to {}^{237}_{93}\\text{Np} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 正常情況下，<span class="kw">$\\alpha$ 粒子電離空氣分子</span>在兩電極間產生穩定微弱電流；煙霧微粒進入後<span class="kw">吸收 $\\alpha$ 粒子及吸附離子，令電流下降</span>，電路偵測到電流減弱即觸發警報 <span class="mark-tag">[2A]</span>。由於 <span class="kw">$\\alpha$ 粒子在空氣中射程僅 $3\\text{–}5\\text{ cm}$ 且無法穿透塑膠外殼或皮膚</span>，故對人體安全 <span class="mark-tag">[2A]</span>。',
+        msEn: '(a) $^{241}_{95}\\text{Am} \\to {}^{237}_{93}\\text{Np} + {}^4_2\\text{He}$ <span class="mark-tag">[1M+1A]</span><br/>(b) <span class="kw">$\\alpha$ particles ionize air</span> to sustain a small current; smoke <span class="kw">absorbs $\\alpha$ and ions, reducing current</span> to trigger the alarm <span class="mark-tag">[2A]</span>. <span class="kw">$\\alpha$ particles have a $3\\text{–}5\\text{ cm}$ range and cannot penetrate the plastic casing</span> <span class="mark-tag">[2A]</span>.'
+      },
+      {
+        year: 'HKDSE 2026 Paper 1B Q10', cat: 'nuclear', marks: 6,
+        qZh: '實驗性托卡馬克核聚變反應堆利用氘-氚反應發電：$^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$。(a) 已知質量：$^2_1\\text{H} = 2.01410\\text{ u}$，$^3_1\\text{H} = 3.01605\\text{ u}$，$^4_2\\text{He} = 4.00260\\text{ u}$，$^1_0\\text{n} = 1.00867\\text{ u}$。計算單次聚變釋放的能量（以 $\\text{MeV}$ 表示）。(4 分) (b) 解釋為何採用強磁場（磁約束）而非固體金屬壁來約束高達 $1.5 \\times 10^8\\text{ K}$ 的聚變燃料。(2 分)',
+        qEn: 'Experimental tokamak fusion reactors use $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + {}^1_0\\text{n}$. (a) Given masses $2.01410\\text{ u}$, $3.01605\\text{ u}$, $4.00260\\text{ u}$, and $1.00867\\text{ u}$, find energy released per fusion in $\\text{MeV}$. (4 marks) (b) Explain why magnetic fields rather than solid metal walls confine the $1.5 \\times 10^8\\text{ K}$ fuel. (2 marks)',
+        focusZh: '考點與得分分析：(b) 兩大理由：防止容器壁被高溫熔化，以及防止電漿接觸器壁後冷卻令聚變熄滅。',
+        focusEn: 'Exam Focus: (b) Two reasons: prevents melting/vaporizing walls, and prevents cooling the plasma below fusion temperatures.',
+        msZh: '(a) $\\Delta m = (2.01410 + 3.01605) - (4.00260 + 1.00867) = 0.01888\\text{ u}$ <span class="mark-tag">[2M]</span>；<br/>$\\Delta E = 0.01888 \\times 931.5 = \\mathbf{17.59\\text{ MeV}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 在 $1.5 \\times 10^8\\text{ K}$ 下燃料為高溫電漿，接觸固體壁會<span class="kw">使金屬壁立即熔化／氣化</span>，同時令電漿<span class="kw">急劇冷卻而停止聚變</span>；強磁場可透過磁力將帶電粒子約束在真空室中央 <span class="mark-tag">[2A]</span>。',
+        msEn: '(a) $\\Delta m = 0.01888\\text{ u} \\implies \\Delta E = \\mathbf{17.59\\text{ MeV}}$ <span class="mark-tag">[3M+1A]</span><br/>(b) $1.5 \\times 10^8\\text{ K}$ plasma would <span class="kw">melt solid walls</span> and <span class="kw">cool down rapidly</span> upon contact; magnetic fields confine charged plasma particles away from walls <span class="mark-tag">[2A]</span>.'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #16 (2013 Q11 變式)', cat: 'decay', marks: 6,
+        qZh: '某醫學實驗室製備了兩種放射性同位素 $X$ 及 $Y$。在 $t = 0$ 時，$X$ 的活度為 $800\\text{ Bq}$（$t_{1/2} = 4.0\\text{ h}$），$Y$ 的活度為 $200\\text{ Bq}$（$t_{1/2} = 12.0\\text{ h}$）。(a) 求經過多少小時後，兩者的活度相等。(3 分) (b) 求該時刻兩者的共同活度。(3 分)',
+        qEn: 'At $t = 0$, isotope $X$ has activity $800\\text{ Bq}$ ($t_{1/2} = 4.0\\text{ h}$) and isotope $Y$ has activity $200\\text{ Bq}$ ($t_{1/2} = 12.0\\text{ h}$). (a) Find the time when their activities become equal. (3 marks) (b) Find their common activity at that instant. (3 marks)',
+        focusZh: '考點與得分分析：列方程 $800 (1/2)^{t/4} = 200 (1/2)^{t/12}$，化簡得 $4 = (1/2)^{-t/6} = 2^{t/6} \\implies t = 12\\text{ h}$。',
+        focusEn: 'Exam Focus: Equate $800(1/2)^{t/4} = 200(1/2)^{t/12} \\implies 4 = 2^{t/6} \\implies t = 12\\text{ h}$.',
+        msZh: '(a) 令 $800 \\left(\\frac{1}{2}\\right)^{\\frac{t}{4}} = 200 \\left(\\frac{1}{2}\\right)^{\\frac{t}{12}}$ <span class="mark-tag">[1M]</span> $\\implies 4 = 2^{\\frac{t}{4} - \\frac{t}{12}} = 2^{\\frac{t}{6}} \\implies \\frac{t}{6} = 2 \\implies t = \\mathbf{12.0\\text{ 小時}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 代入 $t = 12.0\\text{ h}$：$A = 200 \\times \\left(\\frac{1}{2}\\right)^{\\frac{12}{12}} = \\mathbf{100\\text{ Bq}}$ <span class="mark-tag">[2M+1A]</span>',
+        msEn: '(a) $800(1/2)^{t/4} = 200(1/2)^{t/12} \\implies 4 = 2^{t/6} \\implies t = \\mathbf{12.0\\text{ h}}$ <span class="mark-tag">[2M+1A]</span><br/>(b) $A = 200(1/2)^1 = \\mathbf{100\\text{ Bq}}$ <span class="mark-tag">[2M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #17 (2015 Q11 變式)', cat: 'radiation', marks: 6,
+        qZh: '在云霧室 (cloud chamber) 實驗中，觀察到三種電離輻射留下的徑跡：(I) 粗直且長度相若的徑跡；(II) 纖細而曲折的徑跡；(III) 極稀疏零散的短徑跡。(a) 分別辨認 (I)、(II) 及 (III) 對應哪種輻射。(3 分) (b) 解釋為何徑跡 (I) 又粗又直，而徑跡 (II) 則曲折不平。(3 分)',
+        qEn: 'In a cloud chamber, three track types are observed: (I) thick, straight tracks of similar length; (II) thin, twisted tracks; (III) faint scattered short tracks. (a) Identify (I), (II), and (III). (3 marks) (b) Explain why (I) is thick and straight while (II) is twisted. (3 marks)',
+        focusZh: '考點與得分分析：云霧室徑跡特徵是 HKDSE 必考概念（$\\alpha$ 粗直、$\\beta$ 細曲、$\\gamma$ 零散）。',
+        focusEn: 'Exam Focus: Cloud chamber tracks: $\\alpha$ = thick & straight; $\\beta$ = thin & twisted; $\\gamma$ = faint & scattered.',
+        msZh: '(a) (I) <strong>$\\alpha$ 粒子</strong>；(II) <strong>$\\beta$ 粒子</strong>；(III) <strong>$\\gamma$ 射線</strong> <span class="mark-tag">[1A+1A+1A]</span>。<br/>(b) $\\alpha$ 粒子<span class="kw">電離能力極強</span>，沿途產生大量離子凝結成粗徑跡，且<span class="kw">質量大不易被空氣分子撞偏</span>故呈直線 <span class="mark-tag">[2A]</span>；$\\beta$ 粒子<span class="kw">質量極小</span>，與空氣分子碰撞時易發生大角度散射故徑跡曲折 <span class="mark-tag">[1A]</span>。',
+        msEn: '(a) (I) $\\alpha$; (II) $\\beta$; (III) $\\gamma$ <span class="mark-tag">[3A]</span>.<br/>(b) $\\alpha$ has <span class="kw">strong ionizing power</span> (thick) and <span class="kw">large mass</span> resisting deflection (straight) <span class="mark-tag">[2A]</span>; $\\beta$ has <span class="kw">tiny mass</span> and is easily deflected by air molecules <span class="mark-tag">[1A]</span>.'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #18 (2016 Q11 變式)', cat: 'nuclear', marks: 6,
+        qZh: '某原子核反應為 $^7_3\\text{Li} + {}^1_1\\text{H} \\to 2\\,{}^4_2\\text{He}$。已知質量：$^7_3\\text{Li} = 7.01600\\text{ u}$，$^1_1\\text{H} = 1.00783\\text{ u}$，$^4_2\\text{He} = 4.00260\\text{ u}$。(a) 計算該反應釋放的能量（以 $\\text{MeV}$ 表示）。(3 分) (b) 若入射質子動能為 $0.50\\text{ MeV}$ 且鋰核原本靜止，求生成的兩個 $\\alpha$ 粒子的總動能。(3 分)',
+        qEn: 'In $^7_3\\text{Li} + {}^1_1\\text{H} \\to 2\\,{}^4_2\\text{He}$, masses are $7.01600\\text{ u}$, $1.00783\\text{ u}$, and $4.00260\\text{ u}$. (a) Find energy released in $\\text{MeV}$. (3 marks) (b) If the incident proton has $0.50\\text{ MeV}$ kinetic energy and Li is at rest, find the total kinetic energy of the two $\\alpha$ particles. (3 marks)',
+        focusZh: '考點與得分分析：總能量守恆：$E_{k,\\text{products}} = E_{k,\\text{reactants}} + \\Delta E$！',
+        focusEn: 'Exam Focus: Total energy conservation: $E_{k,\\text{products}} = E_{k,\\text{reactants}} + \\Delta E$.',
+        msZh: '(a) $\\Delta m = (7.01600 + 1.00783) - 2(4.00260) = 8.02383 - 8.00520 = 0.01863\\text{ u}$ <span class="mark-tag">[2M]</span>；<br/>$\\Delta E = 0.01863 \\times 931.5 = \\mathbf{17.35\\text{ MeV}}$ <span class="mark-tag">[1A]</span><br/>(b) 根據能量守恆，總動能 $= 0.50 + 17.35 = \\mathbf{17.85\\text{ MeV}}$ <span class="mark-tag">[2M+1A]</span>',
+        msEn: '(a) $\\Delta m = 0.01863\\text{ u} \\implies \\Delta E = \\mathbf{17.35\\text{ MeV}}$ <span class="mark-tag">[2M+1A]</span><br/>(b) Total $E_k = 0.50 + 17.35 = \\mathbf{17.85\\text{ MeV}}$ <span class="mark-tag">[2M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #19 (2018 Q11 變式)', cat: 'decay', marks: 6,
+        qZh: '用斜率法測定放射性同位素的衰變常數 $\\lambda$：已知 $A = A_0 e^{-\\lambda t}$，兩邊取自然對數得 $\\ln A = \\ln A_0 - \\lambda t$。(a) 若繪製 $\\ln A$ 對 $t$ 的關係圖，說明如何從圖線求得 $\\lambda$ 及初始活度 $A_0$。(3 分) (b) 若圖線斜率為 $-0.035\\text{ s}^{-1}$，求該同位素的半衰期。(3 分)',
+        qEn: 'Taking natural logs of $A = A_0 e^{-\\lambda t}$ gives $\\ln A = \\ln A_0 - \\lambda t$. (a) Explain how to obtain $\\lambda$ and $A_0$ from a graph of $\\ln A$ against $t$. (3 marks) (b) If the slope is $-0.035\\text{ s}^{-1}$, find the half-life. (3 marks)',
+        focusZh: '考點與得分分析：直線方程 $y = c + mx$ 對照 $\\ln A = \\ln A_0 - \\lambda t$：斜率 $= -\\lambda$，縱軸截距 $= \\ln A_0 \\implies A_0 = e^{\\text{截距}}$。',
+        focusEn: 'Exam Focus: Compare $\\ln A = \\ln A_0 - \\lambda t$ with $y = c + mx$: slope $= -\\lambda$; y-intercept $= \\ln A_0 \\implies A_0 = e^{\\text{intercept}}$.',
+        msZh: '(a) 圖線為一條直線：<span class="kw">斜率等於 $-\\lambda$</span>（即 $\\lambda = -\\text{斜率}$）<span class="mark-tag">[1.5A]</span>；<span class="kw">縱軸截距等於 $\\ln A_0$</span>（即 $A_0 = e^{\\text{縱軸截距}}$）<span class="mark-tag">[1.5A]</span>。<br/>(b) $\\lambda = 0.035\\text{ s}^{-1} \\implies t_{1/2} = \\frac{\\ln 2}{0.035} = \\mathbf{19.8\\text{ s}}$ <span class="mark-tag">[2M+1A]</span>',
+        msEn: '(a) Straight line with <span class="kw">slope $= -\\lambda$</span> <span class="mark-tag">[1.5A]</span> and <span class="kw">y-intercept $= \\ln A_0$</span> ($A_0 = e^{\\text{intercept}}$) <span class="mark-tag">[1.5A]</span>.<br/>(b) $t_{1/2} = \\ln 2 / 0.035 = \\mathbf{19.8\\text{ s}}$ <span class="mark-tag">[2M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #20 (2019 Q11 變式)', cat: 'radiation', marks: 6,
+        qZh: '地下輸水管懷疑發生滲漏。工程師把少量放射性示蹤劑注入水中，再在地面沿水管路徑以探測器尋找高計數率位置。(a) 應選用 $\\alpha$、$\\beta$ 還是 $\\gamma$ 放射源？加以解釋。(3 分) (b) 該同位素的半衰期應選用「$6\\text{ 小時}$」還是「$10\\text{ 年}$」？加以解釋。(3 分)',
+        qEn: 'To locate a leak in an underground water pipe, a radioisotope is added to water and detected from ground level. (a) Should an $\\alpha$, $\\beta$, or $\\gamma$ emitter be used? Explain. (3 marks) (b) Should its half-life be $6\\text{ hours}$ or $10\\text{ years}$? Explain. (3 marks)',
+        focusZh: '考點與得分分析：地下測漏與醫學示蹤原理高度相似，均需「$\\gamma$ 穿透泥土」及「短半衰期避免食水長期受污染」。',
+        focusEn: 'Exam Focus: Underground leak detection requires $\\gamma$ to penetrate soil/pipe and a short half-life so water supplies quickly return to safe levels.',
+        msZh: '(a) 應選用 <strong>$\\gamma$ 放射源</strong>：只有 $\\gamma$ 射線具備<span class="kw">足夠強的穿透力能穿過水管壁及泥土</span>到達地面探測器（$\\alpha$ 及 $\\beta$ 均會被完全阻擋）<span class="mark-tag">[3A]</span>。<br/>(b) 應選用 <strong>$6\\text{ 小時}$（短半衰期）</strong>：足以完成檢測，並於檢測後<span class="kw">迅速衰變至安全水平</span>，避免長期污染水源 <span class="mark-tag">[3A]</span>。',
+        msEn: '(a) <strong>$\\gamma$ emitter</strong>: only $\\gamma$ rays have <span class="kw">high penetrating power to pass through pipe walls and soil</span> to the surface detector <span class="mark-tag">[3A]</span>.<br/>(b) <strong>$6\\text{ hours}$ (short half-life)</strong>: long enough for testing, yet <span class="kw">decays rapidly afterward</span> without contaminating water supplies <span class="mark-tag">[3A]</span>.'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #21 (2020 Q11 變式)', cat: 'nuclear', marks: 6,
+        qZh: '每核子平均結合能曲線在質量數 $A \\approx 56$（鐵-56）附近達到最高峰。(a) 解釋為何重核（如 $A = 235$）分裂成兩個中等質量核時會釋放能量。(3 分) (b) 解釋為何輕核（如 $A = 2, 3$）聚變成氦-4 時亦會釋放能量。(3 分)',
+        qEn: 'The binding energy per nucleon curve peaks around $A \\approx 56$ (Fe-56). Explain why energy is released during both (a) fission of heavy nuclei ($A = 235$) and (b) fusion of light nuclei ($A = 2, 3$). (6 marks)',
+        focusZh: '考點與得分分析：兩題均須指出「產物的每核子結合能高於反應物，導致總結合能增加、總靜止質量減少，虧損質量轉化為能量」。',
+        focusEn: 'Exam Focus: Both move toward higher binding energy per nucleon, increasing total binding energy and decreasing total rest mass ($\\Delta E = \\Delta m c^2$).',
+        msZh: '(a) 重核裂變成中等質量核時，產物更接近 $A \\approx 56$ 峰值，<span class="kw">每核子結合能增加</span>，總結合能上升而<span class="kw">總質量減少</span>，質量虧損根據 $\\Delta E = \\Delta m c^2$ 轉化為能量釋放 <span class="mark-tag">[3A]</span>。<br/>(b) 輕核聚變成較重核時，產物的<span class="kw">每核子結合能亦大幅增加</span>，總質量減少並以能量形式釋放 <span class="mark-tag">[3A]</span>。',
+        msEn: '(a) Fission fragments move closer to $A \\approx 56$, <span class="kw">increasing binding energy per nucleon</span> and <span class="kw">decreasing total mass</span>, releasing $\\Delta E = \\Delta m c^2$ <span class="mark-tag">[3A]</span>.<br/>(b) Fusion products also have <span class="kw">higher binding energy per nucleon</span>, decreasing total mass and releasing energy <span class="mark-tag">[3A]</span>.'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #22 (2021 Q11 變式)', cat: 'decay', marks: 6,
+        qZh: '某放射源在 $t = 0$ 時的修正計數率為 $1200\\text{ Bq}$，其衰變常數 $\\lambda = 0.020\\text{ min}^{-1}$。(a) 計算該放射源的半衰期。(2 分) (b) 計算 $t = 50\\text{ 分鐘}$ 時的修正計數率。(2 分) (c) 計算在首 $50\\text{ 分鐘}$ 內發生衰變的原子核總數。(2 分)',
+        qEn: 'A source has an initial corrected count rate of $1200\\text{ Bq}$ and decay constant $\\lambda = 0.020\\text{ min}^{-1}$. (a) Find its half-life. (2 marks) (b) Find the corrected count rate at $t = 50\\text{ min}$. (2 marks) (c) Find the total number of nuclei that decayed during the first $50\\text{ min}$. (2 marks)',
+        focusZh: '考點與得分分析：(c) 使用 $A = \\lambda N$ 求 $N_0$ 時，務必將 $\\lambda = 0.020\\text{ min}^{-1}$ 化為 $\\text{s}^{-1}$（除以 $60$），因為 $1\\text{ Bq} = 1\\text{ s}^{-1}$！',
+        focusEn: 'Exam Focus: When using $A = \\lambda N$ with $A$ in $\\text{Bq}$ ($\\text{s}^{-1}$), convert $\\lambda$ from $\\text{min}^{-1}$ to $\\text{s}^{-1}$ by dividing by $60$!',
+        msZh: '(a) $t_{1/2} = \\frac{\\ln 2}{0.020} = \\mathbf{34.7\\text{ 分鐘}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $A = 1200\\,e^{-(0.020)(50)} = 1200\\,e^{-1} = \\mathbf{441\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) $\\lambda = \\frac{0.020}{60} = 3.333 \\times 10^{-4}\\text{ s}^{-1}$；衰變原子核數 $\\Delta N = \\frac{\\Delta A}{\\lambda} = \\frac{1200 - 441}{3.333 \\times 10^{-4}} = \\mathbf{2.28 \\times 10^6}$ 個 <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) $t_{1/2} = \\ln 2 / 0.020 = \\mathbf{34.7\\text{ min}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $A = 1200\\,e^{-1} = \\mathbf{441\\text{ Bq}}$ <span class="mark-tag">[1M+1A]</span><br/>(c) $\\lambda = 0.020/60\\text{ s}^{-1} \\implies \\Delta N = (1200 - 441)/\\lambda = \\mathbf{2.28 \\times 10^6}$ nuclei <span class="mark-tag">[1M+1A]</span>'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #23 (2023 Q11 變式)', cat: 'radiation', marks: 6,
+        qZh: '輻射劑量單位為希沃特 ($\\text{Sv}$)。某核電站技術員在緊急維修期間意外受到全身輻射照射，吸收能量為 $0.015\\text{ J}$，技術員體重為 $60\\text{ kg}$。(a) 計算吸收劑量（以 $\\text{Gy}$ 表示，$1\\text{ Gy} = 1\\text{ J kg}^{-1}$）。(2 分) (b) 若該輻射為 $\\gamma$ 射線（輻射權重因數 $= 1$），求有效劑量（以 $\\text{mSv}$ 表示）。若改為等能量的內部 $\\alpha$ 輻射（權重因數 $= 20$），有效劑量會變為多少？(4 分)',
+        qEn: 'A $60\\text{ kg}$ technician absorbs $0.015\\text{ J}$ of radiation energy. (a) Find the absorbed dose in $\\text{Gy}$ ($1\\text{ Gy} = 1\\text{ J kg}^{-1}$). (2 marks) (b) Find the effective dose in $\\text{mSv}$ for $\\gamma$ rays (weighting factor $= 1$) and for internal $\\alpha$ radiation (weighting factor $= 20$). (4 marks)',
+        focusZh: '考點與得分分析：有效劑量 $= \\text{吸收劑量} \\times \\text{輻射權重因數}$，說明 $\\alpha$ 粒子在體內的生物破壞力為 $\\gamma$ 的 20 倍。',
+        focusEn: 'Exam Focus: Effective dose $=$ absorbed dose $\\times$ radiation weighting factor ($20\\times$ higher biological harm for internal $\\alpha$).',
+        msZh: '(a) 吸收劑量 $= \\frac{0.015}{60} = \\mathbf{2.5 \\times 10^{-4}\\text{ Gy}}$ ($0.25\\text{ mGy}$) <span class="mark-tag">[1M+1A]</span><br/>(b) $\\gamma$ 射線有效劑量 $= 0.25\\text{ mGy} \\times 1 = \\mathbf{0.25\\text{ mSv}}$ <span class="mark-tag">[1M+1A]</span>；<br/>內部 $\\alpha$ 輻射有效劑量 $= 0.25\\text{ mGy} \\times 20 = \\mathbf{5.0\\text{ mSv}}$ <span class="mark-tag">[1M+1A]</span>',
+        msEn: '(a) Absorbed dose $= 0.015 / 60 = \\mathbf{2.5 \\times 10^{-4}\\text{ Gy}}$ <span class="mark-tag">[1M+1A]</span><br/>(b) $\\gamma$: $\\mathbf{0.25\\text{ mSv}}$ <span class="mark-tag">[2A]</span>; $\\alpha$: $0.25 \\times 20 = \\mathbf{5.0\\text{ mSv}}$ <span class="mark-tag">[2A]</span>'
+      },
+      {
+        year: 'HKDSE 2012–2026 補充真題 #24 (2025 Q11 變式)', cat: 'nuclear', marks: 6,
+        qZh: '核反應堆意外洩漏後，環境中常檢測出銫-137 ($^{137}_{55}\\text{Cs}$，$\\beta^-$ 放射源，半衰期 $30\\text{ 年}$) 及碘-131 ($^{131}_{53}\\text{I}$，半衰期 $8.0\\text{ 天}$)。(a) 寫出銫-137 進行 $\\beta^-$ 衰變生成鋇 (Ba) 的核方程。(2 分) (b) 解釋為何核事故發生後首數星期內最需防範碘-131，但數十年後則主要關注銫-137。(4 分)',
+        qEn: 'After a nuclear accident, Caesium-137 ($^{137}_{55}\\text{Cs}$, $\\beta^-$, $t_{1/2} = 30\\text{ yr}$) and Iodine-131 ($^{131}_{53}\\text{I}$, $t_{1/2} = 8.0\\text{ d}$) are released. (a) Write the $\\beta^-$-decay equation of Cs-137 into Barium (Ba). (2 marks) (b) Explain why I-131 dominates in the first few weeks while Cs-137 dominates decades later. (4 marks)',
+        focusZh: '考點與得分分析：短半衰期核素初期衰變常數 $\\lambda$ 極大、初始活度極高，但很快衰變殆盡；長半衰期核素活度下降極慢，造成長期污染。',
+        focusEn: 'Exam Focus: Short half-life means very high initial $\\lambda$ and activity in the first weeks, decaying away rapidly; long half-life persists for decades.',
+        msZh: '(a) $^{137}_{55}\\text{Cs} \\to {}^{137}_{56}\\text{Ba} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span><br/>(b) 碘-131 半衰期短（8 天），<span class="kw">衰變常數 $\\lambda$ 極大，初期放射活度極高</span>（且易積聚於甲狀腺），但數月後已幾乎衰變殆盡 <span class="mark-tag">[2A]</span>；銫-137 半衰期長達 30 年，<span class="kw">活度下降極慢，數十年後仍維持顯著放射性</span>造成長期環境污染 <span class="mark-tag">[2A]</span>。',
+        msEn: '(a) $^{137}_{55}\\text{Cs} \\to {}^{137}_{56}\\text{Ba} + {}^0_{-1}\\text{e}$ <span class="mark-tag">[1M+1A]</span><br/>(b) I-131 has a short half-life (large $\\lambda$), giving <span class="kw">extremely high initial activity</span> before decaying away within months <span class="mark-tag">[2A]</span>; Cs-137 ($t_{1/2} = 30\\text{ yr}$) <span class="kw">decays very slowly and persists for decades</span> <span class="mark-tag">[2A]</span>.'
+      }
+    ];
+
+    let ppFilter = 'all';
+    function filterPP(cat, btn) {
+      ppFilter = cat;
+      btn.parentElement.querySelectorAll('.btn').forEach(b => b.classList.remove('btn-primary'));
+      btn.classList.add('btn-primary');
+      renderPPStructured();
+    }
+    function renderPPStructured() {
+      const box = document.getElementById('ppStructContainer');
+      const list = ppStructured.filter(q => ppFilter === 'all' || q.cat === ppFilter);
+      box.innerHTML = list.map((q, i) => `
+        <div class="q-card" id="pp-st-${i}">
+          <div class="q-header">
+            <div class="q-badges">
+              <span class="badge b-year">${q.year}</span>
+              <span class="badge b-topic">${q.marks} Marks</span>
+            </div>
+            <button class="btn btn-sm" onclick="toggleCardLang('pp-st-${i}')">中 / Eng</button>
+          </div>
+          <p><span class="zh">${q.qZh}</span><span class="en">${q.qEn}</span></p>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="toggleDrawer('pp-foc-${i}')">🎯 <span class="zh">考點與得分分析</span><span class="en">Exam Focus &amp; Marks</span></button>
+            <button class="btn btn-sm btn-primary" onclick="toggleDrawer('pp-ms-${i}')">📋 <span class="zh">考評局評分標準</span><span class="en">Marking Scheme</span></button>
+          </div>
+          <div class="drawer exam-focus-box" id="pp-foc-${i}"><span class="zh">${q.focusZh}</span><span class="en">${q.focusEn}</span></div>
+          <div class="drawer" id="pp-ms-${i}"><span class="zh">${q.msZh}</span><span class="en">${q.msEn}</span></div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. PART 6: 2012–2026 HKDSE PAPER 1A MULTIPLE CHOICE (30 QUESTIONS)
+    // =========================================================================
+    const ppMcList = [
+      { year: '2012 Paper 1A Q31', qZh: '下列關於 $\\alpha$、$\\beta$ 與 $\\gamma$ 輻射的敘述，哪項正確？', qEn: 'Which statement about $\\alpha$, $\\beta$, and $\\gamma$ radiations is correct?', optsZh: ['A. $\\gamma$ 射線的電離能力最強', 'B. $\\beta$ 粒子在空氣中的射程比 $\\alpha$ 粒子短', 'C. 三者在真空中均以光速傳播', 'D. $\\gamma$ 射線不受電場及磁場偏轉'], optsEn: ['A. $\\gamma$ has highest ionizing power', 'B. $\\beta$ has shorter range in air than $\\alpha$', 'C. All travel at speed of light in vacuum', 'D. $\\gamma$ is undeflected by electric and magnetic fields'], ans: 3, expZh: '$\\gamma$ 射線為不帶電光子，不受電場及磁場偏轉（D 正確）；$\\alpha$ 與 $\\beta$ 為具靜止質量的粒子，速率小於光速。', expEn: '$\\gamma$ rays are uncharged photons and are undeflected by E and B fields.' },
+      { year: '2012 Paper 1A Q33', qZh: '原子核 $^{238}_{92}\\text{U}$ 經歷一次 $\\alpha$ 衰變及兩次 $\\beta^-$ 衰變後，生成原子核的質量數與原子序數為何？', qEn: '$^{238}_{92}\\text{U}$ undergoes one $\\alpha$ and two $\\beta^-$ decays. Find the daughter nucleus mass number and atomic number.', optsZh: ['A. $234$ 和 $92$', 'B. $234$ 和 $90$', 'C. $236$ 和 $92$', 'D. $234$ 和 $88$'], optsEn: ['A. $234$ and $92$', 'B. $234$ and $90$', 'C. $236$ and $92$', 'D. $234$ and $88$'], ans: 0, expZh: '$A = 238 - 4 = 234$；$Z = 92 - 2 + 2(1) = 92$（成為同位素鈾-234）。', expEn: '$A = 238 - 4 = 234$; $Z = 92 - 2 + 2 = 92$.' },
+      { year: '2013 Paper 1A Q31', qZh: '某放射源置於 GM 計數器前，讀數在平均值上下隨機波動。這直接證明放射衰變是：', qEn: 'GM counter readings fluctuate randomly around a mean value. This demonstrates that radioactive decay is:', optsZh: ['A. 自發的 (spontaneous)', 'B. 隨機的 (random)', 'C. 受溫度影響的', 'D. 可逆的'], optsEn: ['A. spontaneous', 'B. random', 'C. temperature-dependent', 'D. reversible'], ans: 1, expZh: '計數率的統計漲落是放射衰變「隨機性 (random)」的直接實驗證據。', expEn: 'Statistical count-rate fluctuations directly demonstrate the random nature of decay.' },
+      { year: '2013 Paper 1A Q33', qZh: '某同位素初始活度為 $640\\text{ Bq}$，$15\\text{ 分鐘}$ 後活度降至 $80\\text{ Bq}$。求其半衰期。', qEn: 'Activity drops from $640\\text{ Bq}$ to $80\\text{ Bq}$ in $15\\text{ min}$. Find the half-life.', optsZh: ['A. $3.0\\text{ 分鐘}$', 'B. $5.0\\text{ 分鐘}$', 'C. $7.5\\text{ 分鐘}$', 'D. $1.88\\text{ 分鐘}$'], optsEn: ['A. $3.0\\text{ min}$', 'B. $5.0\\text{ min}$', 'C. $7.5\\text{ min}$', 'D. $1.88\\text{ min}$'], ans: 1, expZh: '$640 \\to 320 \\to 160 \\to 80$ 共 3 個半衰期，$t_{1/2} = 15 / 3 = 5.0\\text{ 分鐘}$。', expEn: '$80/640 = 1/8 = (1/2)^3 \\implies t_{1/2} = 15/3 = 5.0\\text{ min}$.' },
+      { year: '2014 Paper 1A Q31', qZh: '在核反應 $^9_4\\text{Be} + {}^4_2\\text{He} \\to {}^{12}_6\\text{C} + X$ 中，粒子 $X$ 是什麼？', qEn: 'In $^9_4\\text{Be} + {}^4_2\\text{He} \\to {}^{12}_6\\text{C} + X$, what is particle $X$?', optsZh: ['A. 質子 ($^1_1\\text{H}$)', 'B. 中子 ($^1_0\\text{n}$)', 'C. 電子 ($^0_{-1}\\text{e}$)', 'D. 伽瑪光子 ($\\gamma$)'], optsEn: ['A. Proton ($^1_1\\text{H}$)', 'B. Neutron ($^1_0\\text{n}$)', 'C. Electron ($^0_{-1}\\text{e}$)', 'D. Gamma photon ($\\gamma$)'], ans: 1, expZh: '質量數 $9 + 4 = 12 + 1$；電荷數 $4 + 2 = 6 + 0$，故 $X$ 為中子 $^1_0\\text{n}$。', expEn: '$A = 13 - 12 = 1$, $Z = 6 - 6 = 0 \\to$ neutron $^1_0\\text{n}$.' },
+      { year: '2014 Paper 1A Q33', qZh: '下列哪項方法可加快放射性樣本的衰變速率？', qEn: 'Which method increases the decay rate of a radioactive sample?', optsZh: ['A. 加熱至 $1500^\\circ\\text{C}$', 'B. 施加高壓強', 'C. 與酸反應成溶液', 'D. 以上皆非'], optsEn: ['A. Heating to $1500^\\circ\\text{C}$', 'B. Applying high pressure', 'C. Dissolving in acid', 'D. None of the above'], ans: 3, expZh: '放射衰變是自發的核反應，完全不受任何外部物理或化學條件改變。', expEn: 'Radioactive decay is spontaneous and unaffected by physical or chemical conditions.' },
+      { year: '2015 Paper 1A Q31', qZh: '在均勻磁場中，方向相同的 $\\alpha$ 與 $\\beta^-$ 粒子垂直射入磁場，下列哪項描述正確？', qEn: '$\\alpha$ and $\\beta^-$ particles enter perpendicular to a uniform magnetic field in the same direction. Which is correct?', optsZh: ['A. 兩者向相同方向偏轉', 'B. $\\alpha$ 粒子的偏轉半徑比 $\\beta^-$ 大得多', 'C. $\\beta^-$ 粒子不受磁力作用', 'D. 兩者偏轉半徑相同'], optsEn: ['A. Deflected in same direction', 'B. $\\alpha$ has a much larger radius of curvature than $\\beta^-$', 'C. $\\beta^-$ experiences no magnetic force', 'D. Equal radii of curvature'], ans: 1, expZh: '兩者電荷相反故向相反方向偏轉，且 $\\alpha$ 質量大得多，故彎曲半徑 $r = mv/(qB)$ 大得多。', expEn: 'Opposite charges deflect in opposite directions; $\\alpha$ has much larger mass so $r_\\alpha \\gg r_\\beta$.' },
+      { year: '2015 Paper 1A Q33', qZh: '某原子核的質量虧損為 $0.030\\text{ u}$，其結合能約為多少焦耳？', qEn: 'A nucleus has a mass defect of $0.030\\text{ u}$. Find its binding energy in joules.', optsZh: ['A. $4.48 \\times 10^{-12}\\text{ J}$', 'B. $2.79 \\times 10^{-11}\\text{ J}$', 'C. $1.49 \\times 10^{-10}\\text{ J}$', 'D. $4.98 \\times 10^{-29}\\text{ J}$'], optsEn: ['A. $4.48 \\times 10^{-12}\\text{ J}$', 'B. $2.79 \\times 10^{-11}\\text{ J}$', 'C. $1.49 \\times 10^{-10}\\text{ J}$', 'D. $4.98 \\times 10^{-29}\\text{ J}$'], ans: 0, expZh: '$\\Delta E = 0.030 \\times 931.5 \\times 1.60 \\times 10^{-13} = 4.47 \\times 10^{-12}\\text{ J}$。', expEn: '$\\Delta E = 0.030 \\times 931.5\\text{ MeV} \\times 1.60 \\times 10^{-13}\\text{ J/MeV} = 4.47 \\times 10^{-12}\\text{ J}$.' },
+      { year: '2016 Paper 1A Q31', qZh: '電離式煙霧警報器選用 $\\alpha$ 放射源而非 $\\gamma$ 放射源的主要原因是：', qEn: 'Ionizing smoke detectors use an $\\alpha$ source instead of a $\\gamma$ source mainly because:', optsZh: ['A. $\\alpha$ 粒子穿透力較強', 'B. $\\alpha$ 粒子電離空氣能力強且射程短無法穿出外殼', 'C. $\\alpha$ 放射源半衰期較短', 'D. $\\gamma$ 射線不能電離空氣'], optsEn: ['A. $\\alpha$ penetrates better', 'B. $\\alpha$ ionizes air strongly and cannot escape the plastic casing', 'C. $\\alpha$ sources have shorter half-lives', 'D. $\\gamma$ cannot ionize air'], ans: 1, expZh: '$\\alpha$ 粒子電離能力極強可維持電離室電流，且射程短無法穿出塑膠外殼確保安全。', expEn: '$\\alpha$ ionizes air effectively and is stopped by the plastic housing.' },
+      { year: '2016 Paper 1A Q33', qZh: '某放射源半衰期為 $4\\text{ 小時}$。若 $t = 0$ 時有 $N_0$ 個未衰變原子核，求 $12\\text{ 小時}$ 內「已衰變」的原子核數目。', qEn: 'A source has $t_{1/2} = 4\\text{ h}$. How many nuclei out of $N_0$ have DECAYED after $12\\text{ h}$?', optsZh: ['A. $\\frac{1}{8}N_0$', 'B. $\\frac{3}{4}N_0$', 'C. $\\frac{7}{8}N_0$', 'D. $\\frac{15}{16}N_0$'], optsEn: ['A. $\\frac{1}{8}N_0$', 'B. $\\frac{3}{4}N_0$', 'C. $\\frac{7}{8}N_0$', 'D. $\\frac{15}{16}N_0$'], ans: 2, expZh: '$12\\text{ h} = 3\\,t_{1/2}$，剩餘 $\\frac{1}{8}N_0$，已衰變 $N_0 - \\frac{1}{8}N_0 = \\frac{7}{8}N_0$。', expEn: 'Remaining $= N_0/8$, so decayed $= 7N_0/8$.' },
+      { year: '2017 Paper 1A Q31', qZh: '本底計數率為 $30\\text{ cpm}$。某放射源置於計數器前錄得 $350\\text{ cpm}$，$20\\text{ 分鐘}$ 後讀數變為 $110\\text{ cpm}$。求該源的半衰期。', qEn: 'Background $= 30\\text{ cpm}$. Measured count rate drops from $350\\text{ cpm}$ to $110\\text{ cpm}$ in $20\\text{ min}$. Find $t_{1/2}$.', optsZh: ['A. $5.0\\text{ 分鐘}$', 'B. $10.0\\text{ 分鐘}$', 'C. $6.7\\text{ 分鐘}$', 'D. $12.5\\text{ 分鐘}$'], optsEn: ['A. $5.0\\text{ min}$', 'B. $10.0\\text{ min}$', 'C. $6.7\\text{ min}$', 'D. $12.5\\text{ min}$'], ans: 1, expZh: '修正率由 $350-30=320$ 降至 $110-30=80$（即 $1/4$，2 個半衰期），$t_{1/2} = 20/2 = 10.0\\text{ 分鐘}$。', expEn: 'Corrected rate drops from $320$ to $80$ ($2$ half-lives) $\\implies t_{1/2} = 10.0\\text{ min}$.' },
+      { year: '2017 Paper 1A Q33', qZh: '在核裂變反應堆中，控制棒的主要功能是：', qEn: 'In a nuclear fission reactor, the primary role of control rods is to:', optsZh: ['A. 減慢快中子速度', 'B. 吸收多餘中子以控制裂變速率', 'C. 傳導堆芯熱能至渦輪機', 'D. 防止輻射外洩'], optsEn: ['A. slow down fast neutrons', 'B. absorb excess neutrons to control fission rate', 'C. transfer heat to turbines', 'D. shield workers from radiation'], ans: 1, expZh: '控制棒（硼／鎘）吸收中子以調控鏈式反應速率。', expEn: 'Control rods absorb excess neutrons to regulate the chain reaction.' },
+      { year: '2018 Paper 1A Q31', qZh: '醫學體內器官顯像選用鎝-99m（$\\gamma$ 放射源，$t_{1/2} = 6\\text{ 小時}$），下列哪項原因正確？(1) $\\gamma$ 射線能穿出人體；(2) $\\gamma$ 射線電離傷害較小；(3) 短半衰期減少病人長期受輻射照射。', qEn: 'Technetium-99m ($\\gamma$, $t_{1/2} = 6\\text{ h}$) is used for imaging because: (1) $\\gamma$ escapes the body; (2) $\\gamma$ causes low ionization; (3) short $t_{1/2}$ limits prolonged exposure.', optsZh: ['A. 只有 (1) 和 (2)', 'B. 只有 (1) 和 (3)', 'C. 只有 (2) 和 (3)', 'D. (1)、(2) 和 (3)'], optsEn: ['A. (1) and (2) only', 'B. (1) and (3) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'], ans: 3, expZh: '三項均為醫學 $\\gamma$ 示蹤劑的標準優勢。', expEn: 'All three statements are valid reasons.' },
+      { year: '2018 Paper 1A Q33', qZh: '某原子核 $X$ 放出一個 $\\beta^-$ 粒子後變成 $Y$。比較 $X$ 與 $Y$：', qEn: 'Nucleus $X$ emits a $\\beta^-$ particle to form $Y$. Compare $X$ and $Y$:', optsZh: ['A. $Y$ 的中子數比 $X$ 少 1', 'B. $Y$ 的質子數比 $X$ 少 1', 'C. $Y$ 的核子總數比 $X$ 少 1', 'D. $X$ 與 $Y$ 是同一元素的同位素'], optsEn: ['A. $Y$ has 1 fewer neutron than $X$', 'B. $Y$ has 1 fewer proton than $X$', 'C. $Y$ has 1 fewer nucleon than $X$', 'D. $X$ and $Y$ are isotopes'], ans: 0, expZh: '$\\beta^-$ 衰變本質為一個中子轉化為一個質子並放出電子，故中子數減 1、質子數加 1、核子總數不變。', expEn: 'A neutron turns into a proton ($n \\to p + e^-$), so $Y$ has 1 fewer neutron.' },
+      { year: '2019 Paper 1A Q31', qZh: '每 $1.5\\text{ cm}$ 厚的鉛板可使某 $\\gamma$ 射線強度減半。若要使透射強度降至入射強度的 $\\frac{1}{32}$，需要多厚的鉛板？', qEn: 'Each $1.5\\text{ cm}$ of lead halves $\\gamma$-ray intensity. What thickness reduces intensity to $\\frac{1}{32}$?', optsZh: ['A. $4.5\\text{ cm}$', 'B. $6.0\\text{ cm}$', 'C. $7.5\\text{ cm}$', 'D. $9.0\\text{ cm}$'], optsEn: ['A. $4.5\\text{ cm}$', 'B. $6.0\\text{ cm}$', 'C. $7.5\\text{ cm}$', 'D. $9.0\\text{ cm}$'], ans: 2, expZh: '$\\frac{1}{32} = \\left(\\frac{1}{2}\\right)^5 \\implies 5 \\times 1.5 = 7.5\\text{ cm}$。', expEn: '$1/32 = (1/2)^5 \\implies 5 \\times 1.5 = 7.5\\text{ cm}$.' },
+      { year: '2019 Paper 1A Q33', qZh: '引發持續熱核聚變需要超過 $10^8\\text{ K}$ 的極高溫度，主要原因是：', qEn: 'Sustained thermonuclear fusion requires temperatures above $10^8\\text{ K}$ mainly to:', optsZh: ['A. 使輕原子核電離成中性原子', 'B. 讓帶正電的輕原子核克服庫侖靜電排斥力', 'C. 減慢中子速度', 'D. 增加燃料的質量虧損'], optsEn: ['A. neutralize the nuclei', 'B. allow positively charged nuclei to overcome electrostatic repulsion', 'C. slow down neutrons', 'D. increase mass defect'], ans: 1, expZh: '高溫賦予帶正電輕原子核足夠動能以克服彼此間強大的靜電排斥力。', expEn: 'High thermal kinetic energy overcomes Coulomb repulsion between positive nuclei.' },
+      { year: '2020 Paper 1A Q31', qZh: '某同位素的衰變常數為 $0.010\\text{ s}^{-1}$，當樣本含有 $5.0 \\times 10^{10}$ 個未衰變原子核時，其放射活度為：', qEn: 'An isotope has $\\lambda = 0.010\\text{ s}^{-1}$. Find the activity when $5.0 \\times 10^{10}$ undecayed nuclei remain.', optsZh: ['A. $5.0 \\times 10^8\\text{ Bq}$', 'B. $5.0 \\times 10^{12}\\text{ Bq}$', 'C. $3.47 \\times 10^8\\text{ Bq}$', 'D. $7.21 \\times 10^{11}\\text{ Bq}$'], optsEn: ['A. $5.0 \\times 10^8\\text{ Bq}$', 'B. $5.0 \\times 10^{12}\\text{ Bq}$', 'C. $3.47 \\times 10^8\\text{ Bq}$', 'D. $7.21 \\times 10^{11}\\text{ Bq}$'], ans: 0, expZh: '$A = \\lambda N = (0.010)(5.0 \\times 10^{10}) = 5.0 \\times 10^8\\text{ Bq}$。', expEn: '$A = \\lambda N = 0.010 \\times 5.0 \\times 10^{10} = 5.0 \\times 10^8\\text{ Bq}$.' },
+      { year: '2020 Paper 1A Q33', qZh: '下列哪項關於核裂變與核聚變的比較正確？', qEn: 'Which comparison between nuclear fission and fusion is correct?', optsZh: ['A. 裂變吸收能量而聚變釋放能量', 'B. 兩者均使產物的每核子結合能增加', 'C. 聚變產生較多長半衰期放射性廢料', 'D. 裂變只能在超過 $10^8\\text{ K}$ 下發生'], optsEn: ['A. Fission absorbs energy while fusion releases energy', 'B. Both increase binding energy per nucleon of products', 'C. Fusion produces more long-lived waste', 'D. Fission requires $>10^8\\text{ K}$'], ans: 1, expZh: '重核裂變與輕核聚變均向鐵-56 峰值移動，產物每核子結合能均增加並釋放能量。', expEn: 'Both processes move toward the Fe-56 peak, increasing binding energy per nucleon.' },
+      { year: '2021 Paper 1A Q30', qZh: '下列關於 $\\alpha$、$\\beta$ 與 $\\gamma$ 輻射的敘述，哪項正確？', qEn: 'Which statement about $\\alpha$, $\\beta$, and $\\gamma$ radiations is correct?', optsZh: ['A. $\\alpha$ 粒子的穿透力最強', 'B. 在同一磁場中，$\\beta$ 粒子的偏轉程度比 $\\alpha$ 粒子大', 'C. $\\gamma$ 射線帶正電', 'D. $\\alpha$ 輻射只能被 $3\\text{ mm}$ 鋁片阻擋'], optsEn: ['A. $\\alpha$ has greatest penetrating power', 'B. $\\beta$ deflects more strongly than $\\alpha$ in the same B-field', 'C. $\\gamma$ is positively charged', 'D. $\\alpha$ requires $3\\text{ mm}$ Al to stop'], ans: 1, expZh: '$\\beta^-$ 粒子質量遠小於 $\\alpha$ 粒子，在同一磁場中偏轉半徑小得多、偏轉更劇烈。', expEn: '$\\beta^-$ has much smaller mass, resulting in sharper magnetic deflection.' },
+      { year: '2021 Paper 1A Q32', qZh: '原子核 $^{226}_{88}\\text{Ra}$ 經歷一次 $\\alpha$ 衰變及一次 $\\beta^-$ 衰變後，生成的子核質量數與原子序數為何？', qEn: '$^{226}_{88}\\text{Ra}$ undergoes one $\\alpha$ and one $\\beta^-$ decay. Find the daughter mass number and atomic number.', optsZh: ['A. $222$ 和 $87$', 'B. $222$ 和 $86$', 'C. $224$ 和 $87$', 'D. $222$ 和 $85$'], optsEn: ['A. $222$ and $87$', 'B. $222$ and $86$', 'C. $224$ and $87$', 'D. $222$ and $85$'], ans: 0, expZh: '$A = 226 - 4 = 222$；$Z = 88 - 2 + 1 = 87$。', expEn: '$A = 222$, $Z = 87$.' },
+      { year: '2022 Paper 1A Q30', qZh: '某同位素半衰期為 $10\\text{ 天}$。$30\\text{ 天}$ 後，原有樣本中「已衰變」的部分佔幾分之幾？', qEn: 'An isotope has $t_{1/2} = 10\\text{ days}$. What fraction of the sample has DECAYED after $30\\text{ days}$?', optsZh: ['A. $\\frac{1}{8}$', 'B. $\\frac{3}{8}$', 'C. $\\frac{7}{8}$', 'D. $\\frac{3}{4}$'], optsEn: ['A. $\\frac{1}{8}$', 'B. $\\frac{3}{8}$', 'C. $\\frac{7}{8}$', 'D. $\\frac{3}{4}$'], ans: 2, expZh: '$30\\text{ 天} = 3\\,t_{1/2}$，剩餘 $\\frac{1}{8}$，已衰變 $1 - \\frac{1}{8} = \\frac{7}{8}$。', expEn: 'Remaining $= 1/8$, decayed $= 7/8$.' },
+      { year: '2022 Paper 1A Q33', qZh: '在工業紙張測厚儀中，為何應選用長半衰期的 $\\beta^-$ 放射源？(1) $\\beta^-$ 粒子部分穿透紙張；(2) 長半衰期無需頻繁重新校準；(3) $\\beta^-$ 射線完全不具危險性。', qEn: 'In a paper thickness gauge, a long-$t_{1/2}$ $\\beta^-$ source is used because: (1) $\\beta^-$ partially penetrates paper; (2) long $t_{1/2}$ avoids recalibration; (3) $\\beta^-$ is completely harmless.', optsZh: ['A. 只有 (1) 和 (2)', 'B. 只有 (1) 和 (3)', 'C. 只有 (2) 和 (3)', 'D. (1)、(2) 和 (3)'], optsEn: ['A. (1) and (2) only', 'B. (1) and (3) only', 'C. (2) and (3) only', 'D. (1), (2) and (3)'], ans: 0, expZh: '(1) 及 (2) 正確；$\\beta^-$ 仍屬電離輻射具一定危險性，(3) 錯誤。', expEn: '(1) and (2) are correct; $\\beta^-$ is still ionizing radiation.' },
+      { year: '2023 Paper 1A Q31', qZh: '在核裂變反應堆中，減速劑 (moderator) 的主要作用是：', qEn: 'In a fission reactor, the moderator’s main function is to:', optsZh: ['A. 吸收多餘中子', 'B. 減慢快中子使其更容易引發鈾-235 裂變', 'C. 屏蔽 $\\gamma$ 射線', 'D. 吸收反應堆熱量'], optsEn: ['A. absorb excess neutrons', 'B. slow down fast neutrons to induce U-235 fission', 'C. shield $\\gamma$ rays', 'D. absorb reactor heat'], ans: 1, expZh: '減速劑減慢快中子成為熱中子，提高鈾-235 裂變概率。', expEn: 'Slows fast neutrons to thermal speeds for U-235 capture.' },
+      { year: '2023 Paper 1A Q33', qZh: '某原子核 $X$ 的衰變常數為 $\\lambda$，其半衰期為：', qEn: 'A nuclide has decay constant $\\lambda$. Its half-life is:', optsZh: ['A. $\\frac{1}{\\lambda}$', 'B. $\\frac{\\ln 2}{\\lambda}$', 'C. $\\lambda \\ln 2$', 'D. $\\frac{0.5}{\\lambda}$'], optsEn: ['A. $\\frac{1}{\\lambda}$', 'B. $\\frac{\\ln 2}{\\lambda}$', 'C. $\\lambda \\ln 2$', 'D. $\\frac{0.5}{\\lambda}$'], ans: 1, expZh: '由 $\\frac{1}{2}N_0 = N_0 e^{-\\lambda t_{1/2}} \\implies t_{1/2} = \\frac{\\ln 2}{\\lambda}$。', expEn: '$t_{1/2} = \\ln 2 / \\lambda$.' },
+      { year: '2024 Paper 1A Q30', qZh: '在核聚變反應 $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + X$ 中，粒子 $X$ 是什麼？', qEn: 'In $^2_1\\text{H} + {}^3_1\\text{H} \\to {}^4_2\\text{He} + X$, what is $X$?', optsZh: ['A. 質子 ($^1_1\\text{H}$)', 'B. 中子 ($^1_0\\text{n}$)', 'C. 電子 ($^0_{-1}\\text{e}$)', 'D. 正電子 ($^0_{+1}\\text{e}$)'], optsEn: ['A. Proton ($^1_1\\text{H}$)', 'B. Neutron ($^1_0\\text{n}$)', 'C. Electron ($^0_{-1}\\text{e}$)', 'D. Positron ($^0_{+1}\\text{e}$)'], ans: 1, expZh: '質量數 $2+3 = 4+1$，電荷數 $1+1 = 2+0$，$X$ 為中子 $^1_0\\text{n}$。', expEn: '$X$ is a neutron $^1_0\\text{n}$.' },
+      { year: '2024 Paper 1A Q32', qZh: '新鮮木材修正 C-14 計數率為 $160\\text{ Bq}$，等質量古木為 $10\\text{ Bq}$。已知 $t_{1/2} = 5730\\text{ 年}$，求古木年齡。', qEn: 'Fresh wood gives $160\\text{ Bq}$ corrected C-14 rate; ancient wood gives $10\\text{ Bq}$. Given $t_{1/2} = 5730\\text{ yr}$, find its age.', optsZh: ['A. $11\\,460\\text{ 年}$', 'B. $17\\,190\\text{ 年}$', 'C. $22\\,920\\text{ 年}$', 'D. $28\\,650\\text{ 年}$'], optsEn: ['A. $11\\,460\\text{ yr}$', 'B. $17\\,190\\text{ yr}$', 'C. $22\\,920\\text{ yr}$', 'D. $28\\,650\\text{ yr}$'], ans: 2, expZh: '$160 \\to 80 \\to 40 \\to 20 \\to 10$ 共 4 個半衰期，$4 \\times 5730 = 22\\,920\\text{ 年}$。', expEn: '$10/160 = 1/16 = (1/2)^4 \\implies 4 \\times 5730 = 22\\,920\\text{ yr}$.' },
+      { year: '2025 Paper 1A Q31', qZh: '為何 $\\alpha$ 輻射在被吸入或吞服時對人體極度危險？', qEn: 'Why is $\\alpha$ radiation extremely hazardous when inhaled or ingested?', optsZh: ['A. 因為它在體內射程極遠', 'B. 因為它電離能力極強，將全部能量集中釋放在局部活細胞中', 'C. 因為它會轉化為 $\\gamma$ 射線', 'D. 因為它以光速運動'], optsEn: ['A. Very long range inside body', 'B. Extremely high ionizing power deposits all energy in local living cells', 'C. Converts into $\\gamma$ rays', 'D. Moves at speed of light'], ans: 1, expZh: '$\\alpha$ 粒子射程極短且電離密度極高，所有動能被鄰近細胞吸收導致嚴重 DNA 損傷。', expEn: 'Short range + high ionizing power concentrates all energy in adjacent cells.' },
+      { year: '2025 Paper 1A Q33', qZh: '某原子核質量虧損為 $0.050\\text{ u}$，其結合能是多少焦耳？', qEn: 'A nucleus has mass defect $0.050\\text{ u}$. Find its binding energy in joules.', optsZh: ['A. $7.47 \\times 10^{-12}\\text{ J}$', 'B. $2.49 \\times 10^{-20}\\text{ J}$', 'C. $4.66 \\times 10^{-11}\\text{ J}$', 'D. $1.49 \\times 10^{-10}\\text{ J}$'], optsEn: ['A. $7.47 \\times 10^{-12}\\text{ J}$', 'B. $2.49 \\times 10^{-20}\\text{ J}$', 'C. $4.66 \\times 10^{-11}\\text{ J}$', 'D. $1.49 \\times 10^{-10}\\text{ J}$'], ans: 0, expZh: '$\\Delta E = (0.050 \\times 1.661 \\times 10^{-27})(3.00 \\times 10^8)^2 = 7.47 \\times 10^{-12}\\text{ J}$。', expEn: '$\\Delta E = \\Delta m c^2 = 7.47 \\times 10^{-12}\\text{ J}$.' },
+      { year: '2026 Paper 1A Q30', qZh: '生產 $2\\text{ mm}$ 厚鋁箔時，應選用哪種放射源持續監測厚度？', qEn: 'Which source is best for continuously monitoring $2\\text{ mm}$ thick aluminium foil?', optsZh: ['A. 短半衰期 $\\alpha$ 放射源', 'B. 長半衰期 $\\beta^-$ 放射源', 'C. 短半衰期 $\\gamma$ 放射源', 'D. 長半衰期 $\\alpha$ 放射源'], optsEn: ['A. Short-$t_{1/2}$ $\\alpha$', 'B. Long-$t_{1/2}$ $\\beta^-$', 'C. Short-$t_{1/2}$ $\\gamma$', 'D. Long-$t_{1/2}$ $\\alpha$'], ans: 1, expZh: '$\\beta^-$ 粒子部分穿透 $2\\text{ mm}$ 鋁箔，對厚度變化最敏感，且長半衰期無需頻繁校準。', expEn: '$\\beta^-$ partially penetrates $2\\text{ mm}$ Al; long $t_{1/2}$ avoids recalibration.' },
+      { year: '2026 Paper 1A Q33', qZh: '在 $t = 0$ 時某純放射源活度為 $A_0$。若其半衰期為 $T$，求在 $t = 2T$ 時的瞬時衰變速率。', qEn: 'A pure radioactive source has initial activity $A_0$ and half-life $T$. Find its instantaneous decay rate at $t = 2T$.', optsZh: ['A. $\\frac{1}{2}A_0$', 'B. $\\frac{1}{4}A_0$', 'C. $\\frac{3}{4}A_0$', 'D. $\\frac{1}{8}A_0$'], optsEn: ['A. $\\frac{1}{2}A_0$', 'B. $\\frac{1}{4}A_0$', 'C. $\\frac{3}{4}A_0$', 'D. $\\frac{1}{8}A_0$'], ans: 1, expZh: '瞬時衰變速率即為放射活度 $A(2T) = A_0 \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}A_0$。', expEn: 'Instantaneous decay rate $=$ activity $A(2T) = A_0/4$.' }
+    ];
+
+    const mcAnswers = new Array(ppMcList.length).fill(null);
+    function pickMc(qIdx, optIdx) {
+      mcAnswers[qIdx] = optIdx;
+      renderPPMC();
+    }
+    function resetMcQuiz() {
+      mcAnswers.fill(null);
+      renderPPMC();
+    }
+    function renderPPMC() {
+      const box = document.getElementById('ppMcContainer');
+      let score = 0;
+      mcAnswers.forEach((a, i) => { if (a === ppMcList[i].ans) score++; });
+      document.getElementById('mcScoreDisplay').textContent = `Score: ${score} / ${ppMcList.length}`;
+      box.innerHTML = ppMcList.map((q, qIdx) => {
+        const chosen = mcAnswers[qIdx];
+        return `
+          <div class="q-card" id="mc-card-${qIdx}">
+            <div class="q-header">
+              <div class="q-badges">
+                <span class="badge b-year">${q.year}</span>
+                <strong>MC #${qIdx + 1}</strong>
+              </div>
+              <button class="btn btn-sm" onclick="toggleCardLang('mc-card-${qIdx}')">中 / Eng</button>
+            </div>
+            <p><span class="zh">${q.qZh}</span><span class="en">${q.qEn}</span></p>
+            <div class="mc-grid">
+              ${q.optsZh.map((optZh, oIdx) => {
+                let cls = 'mc-btn';
+                if (chosen !== null) {
+                  if (oIdx === q.ans) cls += ' correct';
+                  else if (oIdx === chosen) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="pickMc(${qIdx}, ${oIdx})"><span class="zh">${optZh}</span><span class="en">${q.optsEn[oIdx]}</span></button>`;
+              }).join('')}
+            </div>
+            ${chosen !== null ? `<div class="drawer open"><strong>${chosen === q.ans ? '✓ 正確 Correct!' : '✗ 錯誤 Incorrect.'}</strong> <span class="zh">${q.expZh}</span><span class="en">${q.expEn}</span></div>` : ''}
+          </div>
+        `;
+      }).join('');
+      renderAllMath(box);
+      renderAllMath(box);
+      renderAllMath(box);
+      if (window.renderMathInElement) renderMathInElement(box, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});
+    }
+
+    // =========================================================================
+    // 7. ANIMATION LOOP & BOOTSTRAP
+    // =========================================================================
+    function animateLabs() {
+      drawRadSim();
+      drawDecaySim();
+      drawAppSim();
+      drawReactorSim();
+      requestAnimationFrame(animateLabs);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRadControls();
+      updateDecayParams();
+      renderAppControls();
+      resetReactorSim();
+      renderWorkedExamples();
+      renderGraded();
+      renderPPStructured();
+      renderPPMC();
+      renderAllMath(document.body);
+      window.addEventListener('load', () => renderAllMath(document.body));
+      requestAnimationFrame(animateLabs);
+    });
+  </script>
+</body>
+</html>
